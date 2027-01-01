@@ -75,6 +75,11 @@
     kimi: ['Coding Plan', 'Web/API'],
     ollama: ['Manual login', 'Web'],
     alibaba: ['Token Plan', 'Web'],
+    hermes: ['Auto', 'CLI'],
+    muse: ['Auto', 'CLI'],
+    gemini: ['Auto', 'Web cookie'],
+    stepfun: ['Coding Plan', 'Web'],
+    vercel: ['API key', 'Web'],
     thirdparty: ['Relay', 'API']
   };
 

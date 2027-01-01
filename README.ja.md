@@ -16,7 +16,7 @@
 
 ## Mini Token Monitor とは
 
-Claude Code、Codex、Cursor、GitHub Copilot、Cherry Studio など 50+ 種類の AI コーディングツールのトークン使用量と AI ツール制限をリアルタイムに表示するメニューバーウィジェットです。リアルタイムのトレンドに対応し、ツール・モデル・セッション・プロジェクト別の内訳も確認できます。
+Claude Code、Codex、Cursor、GitHub Copilot、Cherry Studio など 54+ 種類の AI コーディングツールのトークン使用量と AI ツール制限をリアルタイムに表示するメニューバーウィジェットです。リアルタイムのトレンドに対応し、ツール・モデル・セッション・プロジェクト別の内訳も確認できます。
 
 ## 対応ツール
 
@@ -27,7 +27,7 @@ Mini Token Monitor はトークン使用量、アカウント制限、セッシ�
 | <img src=".github/assets/tools-icon/claude.png" width="28" alt="Claude Code" /> | Claude Code | `~/.claude/projects/`、`~/.claude/transcripts/` | ✅ | ✅ | ✅ |
 | <img src=".github/assets/tools-icon/codex.png" width="28" alt="Codex" /> | Codex | `~/.codex/`（`sessions/`、`archived_sessions/`） | ✅ | ✅ | ✅ |
 | <img src=".github/assets/tools-icon/opencode.png" width="28" alt="OpenCode" /> | OpenCode | `~/.local/share/opencode/`（`opencode*.db`、`storage/message/`） | ✅ | ✅ | ✅ |
-| <img src=".github/assets/tools-icon/hermes-agent.png" width="28" alt="Hermes Agent" /> | Hermes Agent | `~/.hermes/state.db` | ✅ | — | — |
+| <img src=".github/assets/tools-icon/hermes-agent.png" width="28" alt="Hermes Agent" /> | Hermes Agent | `~/.hermes/state.db` | ✅ | ✅ | — |
 | <img src=".github/assets/tools-icon/openclaw.png" width="28" alt="OpenClaw" /> | OpenClaw | `~/.openclaw/agents/` | ✅ | — | — |
 | <img src=".github/assets/tools-icon/cursor.png" width="28" alt="Cursor" /> | Cursor IDE / Cursor CLI | `~/.config/tokscale/cursor-cache/`（アカウント単位の使用量エクスポート） | ✅ | ✅ | — |
 | <img src=".github/assets/tools-icon/antigravity.png" width="28" alt="Antigravity" /> | Antigravity | `~/.gemini/`（`antigravity/`、`antigravity-ide/`、`antigravity-backup/`、`antigravity-cli/conversations/`） | ✅ | ✅ | — |
@@ -73,6 +73,10 @@ Mini Token Monitor はトークン使用量、アカウント制限、セッシ�
 | <img src=".github/assets/tools-icon/ollama.png" width="28" alt="Ollama" /> | Ollama | Ollama Cloud cookie（ollama.com/settings 経由で session／週間使用量を照会） | — | ✅ | — |
 | <img src=".github/assets/tools-icon/trae.png" width="28" alt="Trae CN" /> | Trae CN | Trae CN access token（trae.cn 経由で Trae CN／SOLO credits を照会） | — | ✅ | — |
 | <img src=".github/assets/tools-icon/alibaba.png" width="28" alt="Alibaba Cloud" /> | Alibaba Cloud | Alibaba Cloud コンソール cookie（Bailian／Model Studio Token Plan クォータ、チーム版・個人版） | — | ✅ | — |
+| <img src=".github/assets/tools-icon/muse.png" width="28" alt="Muse" /> | Muse | サインイン済みの `muse usage` CLI で Muse Code のサブスクリプション利用枠を取得。フォールバックで muse.ai Cookie | — | ✅ | — |
+| <img src=".github/assets/tools-icon/gemini.png" width="28" alt="Gemini" /> | Gemini | Gemini アプリの 5 時間／週次利用上限。手動 Cookie | — | ✅ | — |
+| <img src=".github/assets/tools-icon/stepfun.png" width="28" alt="StepFun" /> | StepFun | StepFun Oasis-Token（Coding Plan／Token Plan 利用枠） | — | ✅ | — |
+| <img src=".github/assets/tools-icon/vercel.png" width="28" alt="Vercel AI Gateway" /> | Vercel AI Gateway | Vercel AI Gateway API キー（/v1/credits 経由で残高・Token Pass 月間利用枠・5 時間制限を取得） | — | ✅ | — |
 | <img src=".github/assets/tools-icon/thirdparty.gif" width="28" alt="Third-party APIs" /> | サードパーティ API | New API / Sub2API 互換アカウントプリセット（互換 One API フォークを含む）、New API API キープリセット、Custom 残高エンドポイント | — | ✅ | — |
 
 <details>
@@ -120,7 +124,7 @@ Penguin Harness のトークン使用量は API ではなく、本体の SQLite 
 
 ### 制限・トレンド・エクスポート
 
-- **AI ツール制限検出** — Claude Code、Codex、Cursor、OpenRouter、サードパーティAPI、GLM、Kimi など 23+ プロバイダーの session/daily/weekly/billing/credits、複数の OpenRouter／サードパーティプロファイル、残高型アカウント（Claude クレジット、DeepSeek のプリペイド残高と使用履歴、サードパーティ残高）
+- **AI ツール制限検出** — Claude Code、Codex、Cursor、OpenRouter、サードパーティAPI、GLM、Kimi など 28+ プロバイダーの session/daily/weekly/billing/credits、複数の OpenRouter／サードパーティプロファイル、残高型アカウント（Claude クレジット、DeepSeek のプリペイド残高と使用履歴、サードパーティ残高）
 - **複数アカウントと Codex 切り替え** — 1 つのプロバイダーで複数アカウントを追跡し、それぞれの制限を表示。追跡済みの Codex アカウントは、再認証なしでローカルアカウントとしてワンクリック切り替え可能
 - **Codex リセット予測** — 任意で有効にできるサードパーティのリセット予測。予測されるリセット時刻、リセットタイプ（Regular / Banked）、前回のリセット時刻を表示
 - **削除されたセッション使用量を保持** — 多くのツールは古いセッションを削除します（Claude Code はデフォルトで 30 日後にトランスクリプトを削除）。有効にすると、Mini Token Monitor は観測済みの日別ツール/モデル使用量をローカルにアーカイブし、元ファイルが消えてもヒートマップとトレンドを維持します（下記 [セッションデータの保持期間](#セッションデータの保持期間) を参照）

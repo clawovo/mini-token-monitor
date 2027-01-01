@@ -88,6 +88,9 @@ const LIMIT_PROVIDER_ACCOUNT_GROUP_IDS = {
   commandcode: 'commandcodeAccountGroup',
   ollama: 'ollamaAccountGroup',
   alibaba: 'alibabaAccountGroup',
+  gemini: 'geminiAccountGroup',
+  stepfun: 'stepfunAccountGroup',
+  vercel: 'vercelAccountGroup',
   thirdparty: 'thirdpartyAccountGroup'
 };
 const LIMIT_PROVIDER_ACCOUNT_STATUS_IDS = {
@@ -111,13 +114,20 @@ const LIMIT_PROVIDER_ACCOUNT_STATUS_IDS = {
   commandcode: 'commandcodeAccountStatus',
   ollama: 'ollamaAccountStatus',
   alibaba: 'alibabaAccountStatus',
+  gemini: 'geminiAccountStatus',
+  stepfun: 'stepfunAccountStatus',
+  vercel: 'vercelAccountStatus',
   thirdparty: 'thirdpartyStatus'
 };
 const LIMIT_PROVIDER_CONNECTION_DETAIL_KEYS = {
   antigravity: 'settings.limits.connection.antigravity',
   grok: 'settings.limits.connection.grok',
   kiro: 'settings.limits.connection.kiro',
-  workbuddy: 'settings.limits.connection.workbuddy'
+  workbuddy: 'settings.limits.connection.workbuddy',
+  // Automatic providers: the widget reads the local sign-in state and has no
+  // credential surface of its own.
+  hermes: 'settings.limits.connection.hermes',
+  muse: 'settings.limits.connection.muse'
 };
 const TRAY_ICON_VARIANTS = [
   { id: 'claude-brand', label: 'Claude', after: 'claude' },
@@ -313,7 +323,7 @@ function normalizeInitialViewValue(value, allowed, fallback) {
   return allowed.has(raw) ? raw : fallback;
 }
 
-const state = { period: normalizeInitialViewValue(initialViewState.period, viewPeriodValues, 'today'), appUpdate: null, breakdown: normalizeInitialViewValue(initialViewState.breakdown, viewBreakdownValues, 'home'), viewSwitcherOpen: false, viewSwitcherHasOpened: false, limitDetailTooltipHasOpened: false, limitDetailTooltipActive: false, limitDetailTooltipRenderPending: false, settings: null, windowVisible: new URLSearchParams(window.location.search).get('windowHidden') !== '1', stats: null, homeHistory: null, homeHistoryBusy: false, homeHistoryRequested: false, homeHistorySignature: '', homeHistoryRevision: 0, homePanelSignature: '', homeHistoryRetries: 0, homeHistoryRetryTimer: null, homeActivityScrollLeft: null, homeActivityFollowEnd: true, homeActivityResizeObserver: null, serviceStatus: null, serviceStatusBusy: false, serviceProvidersExpanded: false, trendSettingsExpanded: false, trendsActivating: false, homeSettingsExpanded: false, homeLimitSettingsExpanded: false, limitProviderSettingsExpanded: '', clientHealthExpanded: '', clientSources: clientSourceCacheApi.createClientSourceCache(), clientSourcesKey: '', clientSourcesRequest: 0, subscriptionEditingId: '', subscriptionTopUps: [], subscriptionFormBase: null, subscriptionEditorTransitionId: 0, serviceStatusTicker: null, refreshTimer: null, refreshBusy: false, refreshFeedbackTimer: null, currentTotal: 0, rowSignature: '', streamConnected: false, streamFailure: null, mode: 'idle', appInfo: null, systemDarkUi: false, tokscaleStatus: null, tokscaleCheck: null, tokscaleBusy: false, cursorAccount: { status: null, error: '' }, cursorAccountExpanded: false, codexAccountExpanded: false, codexAccountError: '', codexSignInBusy: false, codexSignInFlowId: '', codexLoginUrl: '', codexLoginStatus: '', codexLoginOutput: '', codexWorkspaceChoices: [], codexWorkspaceId: '', codexActiveAccount: null, codexPendingActiveAccount: null, codexPendingActiveAccountUntil: 0, codexPendingActiveAccountTimer: null, codexSystemSwitchingAccountId: '', codexSystemSwitchErrorAccountId: '', codexSystemSwitchError: '', codexSwitchPopoverHasOpened: false, codexSwitchPopoverActive: false, codexSwitchPopoverRenderPending: false, customPricingExpanded: false, claudeAccountExpanded: false, claudePendingCheckSince: 0, opencodeProfileCount: 0, opencodeCookieExpanded: false, openrouterProfileCount: 0, openrouterAccountExpanded: false, thirdPartyProfileCount: 0, thirdPartyAccountExpanded: false, deepseekAccountExpanded: false, deepseekPendingCheckSince: 0, minimaxAccountExpanded: false, minimaxPendingCheckSince: 0, zaiAccountExpanded: false, zaiPendingCheckSince: 0, zaiteamAccountExpanded: false, zaiteamPendingCheckSince: 0, volcengineAccountExpanded: false, volcenginePendingCheckSince: 0, volcengineAgentExpanded: false, qoderAccountExpanded: false, qoderPendingCheckSince: 0, commandcodeAccountExpanded: false, commandcodePendingCheckSince: 0, kimiAccountExpanded: false, kimiPendingCheckSince: 0, ollamaAccountExpanded: false, ollamaPendingCheckSince: 0, mimoAccountExpanded: false, mimoAccountError: '', antigravityAccountExpanded: false, antigravityAccountError: '', antigravitySignInBusy: false, copilotAccountExpanded: false, copilotManualExpanded: false, copilotPendingCheckSince: 0, copilotSignInBusy: false, copilotSignInCancelable: false, copilotSignInFlowId: '', copilotAuthorizeMessage: '', copilotLoginStatus: '', copilotErrorMessage: '', floatingBubble: initialFloatingBubble, suppressInitialNumberAnimation: window.__TOKEN_MONITOR_SUPPRESS_INITIAL_NUMBER_ANIMATION__ === true, openSession: null, detailSort: 'time', toolSearchQuery: '', limitProviderSearchQuery: '' };
+const state = { period: normalizeInitialViewValue(initialViewState.period, viewPeriodValues, 'today'), appUpdate: null, breakdown: normalizeInitialViewValue(initialViewState.breakdown, viewBreakdownValues, 'home'), viewSwitcherOpen: false, viewSwitcherHasOpened: false, limitDetailTooltipHasOpened: false, limitDetailTooltipActive: false, limitDetailTooltipRenderPending: false, settings: null, windowVisible: new URLSearchParams(window.location.search).get('windowHidden') !== '1', stats: null, homeHistory: null, homeHistoryBusy: false, homeHistoryRequested: false, homeHistorySignature: '', homeHistoryRevision: 0, homePanelSignature: '', homeHistoryRetries: 0, homeHistoryRetryTimer: null, homeActivityScrollLeft: null, homeActivityFollowEnd: true, homeActivityResizeObserver: null, serviceStatus: null, serviceStatusBusy: false, serviceProvidersExpanded: false, trendSettingsExpanded: false, trendsActivating: false, homeSettingsExpanded: false, homeLimitSettingsExpanded: false, limitProviderSettingsExpanded: '', clientHealthExpanded: '', clientSources: clientSourceCacheApi.createClientSourceCache(), clientSourcesKey: '', clientSourcesRequest: 0, subscriptionEditingId: '', subscriptionTopUps: [], subscriptionFormBase: null, subscriptionEditorTransitionId: 0, serviceStatusTicker: null, refreshTimer: null, refreshBusy: false, refreshFeedbackTimer: null, currentTotal: 0, rowSignature: '', streamConnected: false, streamFailure: null, mode: 'idle', appInfo: null, systemDarkUi: false, tokscaleStatus: null, tokscaleCheck: null, tokscaleBusy: false, cursorAccount: { status: null, error: '' }, cursorAccountExpanded: false, codexAccountExpanded: false, codexAccountError: '', codexSignInBusy: false, codexSignInFlowId: '', codexLoginUrl: '', codexLoginStatus: '', codexLoginOutput: '', codexWorkspaceChoices: [], codexWorkspaceId: '', codexActiveAccount: null, codexPendingActiveAccount: null, codexPendingActiveAccountUntil: 0, codexPendingActiveAccountTimer: null, codexSystemSwitchingAccountId: '', codexSystemSwitchErrorAccountId: '', codexSystemSwitchError: '', codexSwitchPopoverHasOpened: false, codexSwitchPopoverActive: false, codexSwitchPopoverRenderPending: false, customPricingExpanded: false, claudeAccountExpanded: false, claudePendingCheckSince: 0, opencodeProfileCount: 0, opencodeCookieExpanded: false, openrouterProfileCount: 0, openrouterAccountExpanded: false, thirdPartyProfileCount: 0, thirdPartyAccountExpanded: false, deepseekAccountExpanded: false, deepseekPendingCheckSince: 0, minimaxAccountExpanded: false, minimaxPendingCheckSince: 0, zaiAccountExpanded: false, zaiPendingCheckSince: 0, zaiteamAccountExpanded: false, zaiteamPendingCheckSince: 0, volcengineAccountExpanded: false, volcenginePendingCheckSince: 0, volcengineAgentExpanded: false, qoderAccountExpanded: false, qoderPendingCheckSince: 0, geminiAccountExpanded: false, geminiPendingCheckSince: 0, stepfunAccountExpanded: false, stepfunPendingCheckSince: 0, vercelAccountExpanded: false, vercelPendingCheckSince: 0, commandcodeAccountExpanded: false, commandcodePendingCheckSince: 0, kimiAccountExpanded: false, kimiPendingCheckSince: 0, ollamaAccountExpanded: false, ollamaPendingCheckSince: 0, mimoAccountExpanded: false, mimoAccountError: '', antigravityAccountExpanded: false, antigravityAccountError: '', antigravitySignInBusy: false, copilotAccountExpanded: false, copilotManualExpanded: false, copilotPendingCheckSince: 0, copilotSignInBusy: false, copilotSignInCancelable: false, copilotSignInFlowId: '', copilotAuthorizeMessage: '', copilotLoginStatus: '', copilotErrorMessage: '', floatingBubble: initialFloatingBubble, suppressInitialNumberAnimation: window.__TOKEN_MONITOR_SUPPRESS_INITIAL_NUMBER_ANIMATION__ === true, openSession: null, detailSort: 'time', toolSearchQuery: '', limitProviderSearchQuery: '' };
 state.zedAccountExpanded = false;
 state.zedPendingCheckSince = 0;
 state.toolDetailMode = 'tokens';
@@ -15158,6 +15168,21 @@ const externalLimitAccountConfig = {
     configuredKey: 'alibabaCookieConfigured',
     sourceKey: 'alibabaCookieSource',
     pendingKey: 'alibabaPendingCheckSince'
+  },
+  gemini: {
+    configuredKey: 'geminiCookieConfigured',
+    sourceKey: 'geminiCookieSource',
+    pendingKey: 'geminiPendingCheckSince'
+  },
+  stepfun: {
+    configuredKey: 'stepfunTokenConfigured',
+    sourceKey: 'stepfunTokenSource',
+    pendingKey: 'stepfunPendingCheckSince'
+  },
+  vercel: {
+    configuredKey: 'vercelApiKeyConfigured',
+    sourceKey: 'vercelApiKeySource',
+    pendingKey: 'vercelPendingCheckSince'
   }
 };
 
@@ -17705,6 +17730,144 @@ function setupCursorAccountUI() {
     });
   }
 
+  const geminiToggle = document.getElementById('geminiSettingsToggle');
+  if (geminiToggle) {
+    geminiToggle.addEventListener('click', () => setExternalAccountExpanded('gemini', !state.geminiAccountExpanded));
+    setExternalAccountExpanded('gemini', false);
+    renderExternalProviderStatus('gemini');
+
+    document.getElementById('geminiOpenBrowser').addEventListener('click', () => {
+      window.tokenMonitor.openExternal('https://gemini.google.com/usage');
+    });
+    document.getElementById('geminiLogoutButton').addEventListener('click', async () => {
+      await saveSettings({ geminiCookie: '', geminiAccountIndex: '' });
+      clearExternalProviderCheckPending('gemini');
+      clearExternalProviderPendingStatus('gemini');
+      renderExternalProviderStatus('gemini');
+      await refreshStats({ force: true });
+    });
+    document.getElementById('geminiRefreshButton').addEventListener('click', async () => {
+      await refreshStats({ force: true });
+    });
+    document.getElementById('geminiAccountIndexInput')?.addEventListener('change', async () => {
+      const value = String(document.getElementById('geminiAccountIndexInput')?.value || '').trim();
+      if (!value) return;
+      await saveSettings({ geminiAccountIndex: value });
+      await refreshStats({ force: true });
+    });
+    document.getElementById('geminiCookieSubmit').addEventListener('click', async () => {
+      const input = document.getElementById('geminiCookieInput');
+      const errorEl = document.getElementById('geminiErrorMessage');
+      errorEl.classList.add('hidden');
+      if (!String(input.value || '').trim()) {
+        errorEl.textContent = t('settings.gemini.statusNotSet');
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      try {
+        markExternalProviderCheckPending('gemini');
+        await saveSettings({ geminiCookie: input.value });
+        input.value = '';
+        renderExternalProviderStatus('gemini');
+        await refreshStats({ force: true });
+        setExternalAccountExpanded('gemini', !externalProviderAccountLinked('gemini'));
+        renderExternalProviderStatus('gemini');
+      } catch (err) {
+        clearExternalProviderCheckPending('gemini');
+        errorEl.textContent = t('settings.gemini.saveFailed', { message: err.message });
+        errorEl.classList.remove('hidden');
+      }
+    });
+  }
+
+  const stepfunToggle = document.getElementById('stepfunSettingsToggle');
+  if (stepfunToggle) {
+    stepfunToggle.addEventListener('click', () => setExternalAccountExpanded('stepfun', !state.stepfunAccountExpanded));
+    setExternalAccountExpanded('stepfun', false);
+    renderExternalProviderStatus('stepfun');
+
+    document.getElementById('stepfunOpenBrowser').addEventListener('click', () => {
+      window.tokenMonitor.openExternal('https://platform.stepfun.com');
+    });
+    document.getElementById('stepfunLogoutButton').addEventListener('click', async () => {
+      await saveSettings({ stepfunToken: '' });
+      clearExternalProviderCheckPending('stepfun');
+      clearExternalProviderPendingStatus('stepfun');
+      renderExternalProviderStatus('stepfun');
+      await refreshStats({ force: true });
+    });
+    document.getElementById('stepfunRefreshButton').addEventListener('click', async () => {
+      await refreshStats({ force: true });
+    });
+    document.getElementById('stepfunTokenSubmit').addEventListener('click', async () => {
+      const input = document.getElementById('stepfunTokenInput');
+      const errorEl = document.getElementById('stepfunErrorMessage');
+      errorEl.classList.add('hidden');
+      if (!String(input.value || '').trim()) {
+        errorEl.textContent = t('settings.stepfun.statusNotSet');
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      try {
+        markExternalProviderCheckPending('stepfun');
+        await saveSettings({ stepfunToken: input.value });
+        input.value = '';
+        renderExternalProviderStatus('stepfun');
+        await refreshStats({ force: true });
+        setExternalAccountExpanded('stepfun', !externalProviderAccountLinked('stepfun'));
+        renderExternalProviderStatus('stepfun');
+      } catch (err) {
+        clearExternalProviderCheckPending('stepfun');
+        errorEl.textContent = t('settings.stepfun.saveFailed', { message: err.message });
+        errorEl.classList.remove('hidden');
+      }
+    });
+  }
+
+  const vercelToggle = document.getElementById('vercelSettingsToggle');
+  if (vercelToggle) {
+    vercelToggle.addEventListener('click', () => setExternalAccountExpanded('vercel', !state.vercelAccountExpanded));
+    setExternalAccountExpanded('vercel', false);
+    renderExternalProviderStatus('vercel');
+
+    document.getElementById('vercelOpenBrowser').addEventListener('click', () => {
+      window.tokenMonitor.openExternal('https://vercel.com/account/tokens');
+    });
+    document.getElementById('vercelLogoutButton').addEventListener('click', async () => {
+      await saveSettings({ vercelApiKey: '' });
+      clearExternalProviderCheckPending('vercel');
+      clearExternalProviderPendingStatus('vercel');
+      renderExternalProviderStatus('vercel');
+      await refreshStats({ force: true });
+    });
+    document.getElementById('vercelRefreshButton').addEventListener('click', async () => {
+      await refreshStats({ force: true });
+    });
+    document.getElementById('vercelTokenSubmit').addEventListener('click', async () => {
+      const input = document.getElementById('vercelTokenInput');
+      const errorEl = document.getElementById('vercelErrorMessage');
+      errorEl.classList.add('hidden');
+      if (!String(input.value || '').trim()) {
+        errorEl.textContent = t('settings.vercel.statusNotSet');
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      try {
+        markExternalProviderCheckPending('vercel');
+        await saveSettings({ vercelApiKey: input.value });
+        input.value = '';
+        renderExternalProviderStatus('vercel');
+        await refreshStats({ force: true });
+        setExternalAccountExpanded('vercel', !externalProviderAccountLinked('vercel'));
+        renderExternalProviderStatus('vercel');
+      } catch (err) {
+        clearExternalProviderCheckPending('vercel');
+        errorEl.textContent = t('settings.vercel.saveFailed', { message: err.message });
+        errorEl.classList.remove('hidden');
+      }
+    });
+  }
+
   const traeToggle = document.getElementById('traeSettingsToggle');
   if (traeToggle) {
     traeToggle.addEventListener('click', () => setExternalAccountExpanded('trae', !state.traeAccountExpanded));
@@ -18357,7 +18520,10 @@ function initSettingsAnimationWrappers() {
     '#commandcodeManualPanel',
     '#kimiManualPanel',
     '#ollamaManualPanel',
-    '#alibabaManualPanel'
+    '#alibabaManualPanel',
+    '#geminiManualPanel',
+    '#stepfunManualPanel',
+    '#vercelManualPanel'
   ].join(', ');
 
   document.querySelectorAll(selectors).forEach(el => {

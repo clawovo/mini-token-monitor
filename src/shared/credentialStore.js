@@ -35,6 +35,11 @@ const CREDENTIAL_SETTING_PATHS = Object.freeze({
   kimiApiKey: ['providers', 'kimi', 'apiKey'],
   kimiWebAccessToken: ['providers', 'kimi', 'webAccessToken'],
   ollamaCookie: ['providers', 'ollama', 'cookie'],
+  geminiCookie: ['providers', 'gemini', 'cookie'],
+  geminiAccountIndex: ['providers', 'gemini', 'accountIndex'],
+  museWebCookie: ['providers', 'muse', 'webCookie'],
+  stepfunToken: ['providers', 'stepfun', 'token'],
+  vercelApiKey: ['providers', 'vercel', 'apiKey'],
   thirdPartyProfiles: ['providers', 'thirdparty', 'profiles']
 });
 

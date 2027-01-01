@@ -32,6 +32,7 @@ test('default provider order follows tracked tools, named services, then third-p
     'claude',
     'codex',
     'opencode',
+    'hermes',
     'cursor',
     'antigravity',
     'kimi',
@@ -52,6 +53,10 @@ test('default provider order follows tracked tools, named services, then third-p
     'ollama',
     'trae',
     'alibaba',
+    'muse',
+    'gemini',
+    'stepfun',
+    'vercel',
     'thirdparty'
   ]);
 });

@@ -8,6 +8,7 @@ const {
   parseLimitProviders
 } = require('../shared/limits/collector');
 const { normalizeCustomScanPaths } = require('../shared/customScanPaths');
+const { normalizeGeminiAccountIndex } = require('../shared/providers/gemini/limits');
 
 const DEFAULT_ALL_TIME_SINCE = '2024-01-01';
 
@@ -89,6 +90,10 @@ const LIMIT_PROVIDER_SETTING_KEYS = Object.freeze({
   ollama: ['ollamaCookie'],
   codex: ['codexManagedAccounts'],
   mimo: ['mimoManagedAccounts'],
+  gemini: ['geminiCookie', 'geminiAccountIndex'],
+  muse: ['museWebCookie'],
+  stepfun: ['stepfunToken'],
+  vercel: ['vercelApiKey'],
   thirdparty: ['thirdPartyProfiles']
 });
 
@@ -144,6 +149,17 @@ function usageConfigFromSettings(settings = {}, context = {}) {
   };
 }
 
+// The Gemini app probes /u/N account prefixes in order; the saved setting only
+// carries a single-digit index. An invalid value falls back to the automatic
+// probe order instead of throwing out of settings load.
+function normalizeGeminiAccountIndexSetting(value) {
+  try {
+    return normalizeGeminiAccountIndex(value) || '';
+  } catch (_) {
+    return '';
+  }
+}
+
 function limitsConfigFromSettings(settings = {}, context = {}) {
   const env = context.env || process.env;
   // The Electron widget uses the WorkBuddy app's local sign-in state. Keep the
@@ -188,6 +204,17 @@ function limitsConfigFromSettings(settings = {}, context = {}) {
     alibabaVariant: settings.alibabaVariant || '',
     qoderCookie: settings.qoderCookie || '',
     qoderSite: settings.qoderSite || 'global',
+    geminiCookie: settings.geminiCookie || '',
+    geminiAccountIndex: normalizeGeminiAccountIndexSetting(settings.geminiAccountIndex),
+    museWebCookie: settings.museWebCookie || '',
+    stepfunToken: settings.stepfunToken
+      || env.TOKEN_MONITOR_STEPFUN_TOKEN
+      || env.STEPFUN_TOKEN
+      || '',
+    vercelApiKey: settings.vercelApiKey
+      || env.TOKEN_MONITOR_VERCEL_API_KEY
+      || env.VERCEL_API_KEY
+      || '',
     traeAccessToken: settings.traeAccessToken
       || env.TOKEN_MONITOR_TRAE_ACCESS_TOKEN
       || env.TRAE_ACCESS_TOKEN

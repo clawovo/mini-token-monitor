@@ -36,6 +36,11 @@ const { kimiToken, kimiWebToken, fetchKimiLimits } = kimiLimits;
 const workbuddyLimits = require('../providers/workbuddy/limits');
 const traeLimits = require('../providers/trae/limits');
 const zedLimits = require('../providers/zed/limits');
+const geminiLimits = require('../providers/gemini/limits');
+const museLimits = require('../providers/muse/limits');
+const stepfunLimits = require('../providers/stepfun/limits');
+const vercelLimits = require('../providers/vercel/limits');
+const hermesLimits = require('../providers/hermes/limits');
 const {
   grokCredential,
   readAuthJson,
@@ -144,6 +149,11 @@ function providerFetchers(deps = {}) {
     ollama: (providerOptions, probeDeps) => ollamaLimits.fetchOllamaLimits(providerOptions, probeDeps),
     kimi: (providerOptions, probeDeps) => kimiLimits.fetchKimiLimits(providerOptions, probeDeps),
     zed: (providerOptions, probeDeps) => zedLimits.fetchZedLimits(providerOptions, probeDeps),
+    hermes: (providerOptions, probeDeps) => hermesLimits.fetchHermesLimits(providerOptions, probeDeps),
+    muse: (providerOptions, probeDeps) => museLimits.fetchMuseLimits(providerOptions, probeDeps),
+    gemini: (providerOptions, probeDeps) => geminiLimits.fetchGeminiLimits(providerOptions, probeDeps),
+    stepfun: (providerOptions, probeDeps) => stepfunLimits.fetchStepfunLimits(providerOptions, probeDeps),
+    vercel: (providerOptions, probeDeps) => vercelLimits.fetchVercelLimits(providerOptions, probeDeps),
     thirdparty: (providerOptions, probeDeps) => thirdPartyLimits.fetchThirdPartyLimits(providerOptions, probeDeps),
     ...(deps.providerFetchers || {})
   };

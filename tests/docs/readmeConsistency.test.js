@@ -92,6 +92,10 @@ const supportedToolOrder = [
   'Ollama',
   'Trae CN',
   'Alibaba Cloud',
+  'Muse',
+  'Gemini',
+  'StepFun',
+  'Vercel AI Gateway',
   'Third-party APIs'
 ];
 
@@ -145,6 +149,10 @@ const supportedToolIdOrder = [
   'ollama',
   'trae',
   'alibaba',
+  'muse',
+  'gemini',
+  'stepfun',
+  'vercel',
   'thirdparty'
 ];
 
@@ -230,7 +238,8 @@ test('localized READMEs disclose the LM Studio server-log tracking boundary', ()
 const README_ICON_TO_LIMIT_PROVIDERS = {
   xai: ['grok'],
   'mimo-code': ['mimo'],
-  zcode: ['zai', 'zaiteam']
+  zcode: ['zai', 'zaiteam'],
+  'hermes-agent': ['hermes']
 };
 
 test('localized READMEs disclose the Unsloth database and inference scope', () => {

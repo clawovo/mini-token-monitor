@@ -1033,6 +1033,95 @@
                 <div id="qoderErrorMessage" class="settings-note error hidden"></div>
               </div>
             </div>
+            <div id="geminiAccountGroup" class="settings-group cursor-account-group">
+              <button id="geminiSettingsToggle" class="settings-group-header cursor-settings-toggle" type="button" aria-expanded="false" aria-controls="geminiSettingsDetails">
+                <span data-i18n="settings.gemini.title">Gemini Account</span>
+                <span class="cursor-settings-summary">
+                  <span id="geminiAccountStatus" class="cursor-status-pill">Not configured</span>
+                  <span class="cursor-disclosure-icon" aria-hidden="true"></span>
+                </span>
+              </button>
+              <div id="geminiSettingsDetails" class="cursor-settings-details hidden">
+                <div class="settings-actions">
+                  <button id="geminiOpenBrowser" data-i18n="settings.gemini.openBrowser">Open Gemini usage</button>
+                  <button id="geminiLogoutButton" class="hidden" data-i18n="settings.gemini.clearCookie">Clear cookie</button>
+                  <button id="geminiRefreshButton" data-i18n="settings.common.refresh">Refresh</button>
+                </div>
+                <div id="geminiManualPanel">
+                  <div class="settings-row">
+                    <label for="geminiAccountIndexInput" data-i18n="settings.gemini.accountIndex">Account number</label>
+                    <input id="geminiAccountIndexInput" type="text" inputmode="numeric" maxlength="1" placeholder="0" spellcheck="false">
+                  </div>
+                  <p class="settings-note">
+                    <strong>1.</strong> <span data-i18n="settings.gemini.step1">Open gemini.google.com/usage in your browser (button above) and sign in.</span><br>
+                    <strong>2.</strong> <span data-i18n="settings.gemini.step2">Open DevTools (F12 or Cmd+Opt+I) -> Application -> Cookies, select the google.com cookie row.</span><br>
+                    <strong>3.</strong> <span data-i18n="settings.gemini.step3">Copy the SID and __Secure-1PSID values, then paste a Cookie header like "SID=...; __Secure-1PSID=..." below.</span><br>
+                    <strong>4.</strong> <span data-i18n="settings.gemini.accountIndexHelp">Account number picks /u/N when several Google accounts are signed in; leave empty for the default.</span>
+                  </p>
+                  <textarea id="geminiCookieInput" rows="3" spellcheck="false" placeholder="SID=...; __Secure-1PSID=..." data-i18n-placeholder="settings.gemini.cookiePlaceholder"></textarea>
+                  <div class="settings-actions">
+                    <button id="geminiCookieSubmit" data-i18n="settings.gemini.saveCookie">Save cookie</button>
+                  </div>
+                </div>
+                <div id="geminiErrorMessage" class="settings-note error hidden"></div>
+              </div>
+            </div>
+            <div id="stepfunAccountGroup" class="settings-group cursor-account-group">
+              <button id="stepfunSettingsToggle" class="settings-group-header cursor-settings-toggle" type="button" aria-expanded="false" aria-controls="stepfunSettingsDetails">
+                <span data-i18n="settings.stepfun.title">StepFun Account</span>
+                <span class="cursor-settings-summary">
+                  <span id="stepfunAccountStatus" class="cursor-status-pill">Not configured</span>
+                  <span class="cursor-disclosure-icon" aria-hidden="true"></span>
+                </span>
+              </button>
+              <div id="stepfunSettingsDetails" class="cursor-settings-details hidden">
+                <div class="settings-actions">
+                  <button id="stepfunOpenBrowser" data-i18n="settings.stepfun.openBrowser">Open StepFun console</button>
+                  <button id="stepfunLogoutButton" class="hidden" data-i18n="settings.stepfun.clearToken">Clear token</button>
+                  <button id="stepfunRefreshButton" data-i18n="settings.common.refresh">Refresh</button>
+                </div>
+                <div id="stepfunManualPanel">
+                  <p class="settings-note">
+                    <strong>1.</strong> <span data-i18n="settings.stepfun.step1">Open platform.stepfun.com and sign in.</span><br>
+                    <strong>2.</strong> <span data-i18n="settings.stepfun.step2">Open DevTools (F12) -> Application -> Local Storage, copy the stepfun_token value.</span><br>
+                    <strong>3.</strong> <span data-i18n="settings.stepfun.step3">Paste it below and click Save token.</span>
+                  </p>
+                  <textarea id="stepfunTokenInput" rows="2" spellcheck="false" data-i18n-placeholder="settings.stepfun.tokenPlaceholder"></textarea>
+                  <div class="settings-actions">
+                    <button id="stepfunTokenSubmit" data-i18n="settings.stepfun.saveToken">Save token</button>
+                  </div>
+                </div>
+                <div id="stepfunErrorMessage" class="settings-note error hidden"></div>
+              </div>
+            </div>
+            <div id="vercelAccountGroup" class="settings-group cursor-account-group">
+              <button id="vercelSettingsToggle" class="settings-group-header cursor-settings-toggle" type="button" aria-expanded="false" aria-controls="vercelSettingsDetails">
+                <span data-i18n="settings.vercel.title">Vercel Account</span>
+                <span class="cursor-settings-summary">
+                  <span id="vercelAccountStatus" class="cursor-status-pill">Not configured</span>
+                  <span class="cursor-disclosure-icon" aria-hidden="true"></span>
+                </span>
+              </button>
+              <div id="vercelSettingsDetails" class="cursor-settings-details hidden">
+                <div class="settings-actions">
+                  <button id="vercelOpenBrowser" data-i18n="settings.vercel.openBrowser">Open Vercel dashboard</button>
+                  <button id="vercelLogoutButton" class="hidden" data-i18n="settings.vercel.clearKey">Clear key</button>
+                  <button id="vercelRefreshButton" data-i18n="settings.common.refresh">Refresh</button>
+                </div>
+                <div id="vercelManualPanel">
+                  <p class="settings-note">
+                    <strong>1.</strong> <span data-i18n="settings.vercel.step1">Open vercel.com/account/tokens and create an access token.</span><br>
+                    <strong>2.</strong> <span data-i18n="settings.vercel.step2">The token needs read access to the AI Gateway credits and usage endpoints.</span><br>
+                    <strong>3.</strong> <span data-i18n="settings.vercel.step3">Paste it below and click Save key.</span>
+                  </p>
+                  <textarea id="vercelTokenInput" rows="2" spellcheck="false" data-i18n-placeholder="settings.vercel.keyPlaceholder"></textarea>
+                  <div class="settings-actions">
+                    <button id="vercelTokenSubmit" data-i18n="settings.vercel.saveKey">Save key</button>
+                  </div>
+                </div>
+                <div id="vercelErrorMessage" class="settings-note error hidden"></div>
+              </div>
+            </div>
             <div id="traeAccountGroup" class="settings-group cursor-account-group">
               <button id="traeSettingsToggle" class="settings-group-header cursor-settings-toggle" type="button" aria-expanded="false" aria-controls="traeSettingsDetails">
                 <span data-i18n="settings.trae.title">Trae CN Account</span>

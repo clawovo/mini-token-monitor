@@ -28,7 +28,8 @@ test('initial limit providers follow detected clients in stable provider order',
         unknown: { source: { state: 'detected' } }
       }
     }),
-    ['claude', 'cursor']
+    // A detected Hermes CLI source now seeds its own quota provider.
+    ['claude', 'hermes', 'cursor']
   );
 });
 

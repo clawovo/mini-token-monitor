@@ -36,6 +36,9 @@
     { id: 'claude', label: 'Claude', settingsLabel: 'Claude Code' },
     { id: 'codex', label: 'Codex' },
     { id: 'opencode', label: 'OpenCode' },
+    // Hermes reads the local ~/.hermes auth state; the widget has no
+    // credential surface for it (like Antigravity and Kiro).
+    { id: 'hermes', label: 'Hermes' },
     { id: 'cursor', label: 'Cursor' },
     { id: 'antigravity', label: 'Antigravity' },
     { id: 'kimi', label: 'Kimi' },
@@ -56,6 +59,12 @@
     { id: 'ollama', label: 'Ollama' },
     { id: 'trae', label: 'Trae CN' },
     { id: 'alibaba', label: 'Alibaba Cloud' },
+    // Providers ported from upstream: muse reads the local muse CLI login,
+    // gemini/stepfun/vercel take a manual credential each.
+    { id: 'muse', label: 'Muse' },
+    { id: 'gemini', label: 'Gemini' },
+    { id: 'stepfun', label: 'StepFun' },
+    { id: 'vercel', label: 'Vercel' },
     { id: 'thirdparty', label: 'Third-party APIs' }
   ].map((provider) => Object.freeze({ ...provider })));
 

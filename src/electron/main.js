@@ -95,6 +95,10 @@ const { createDiagnosticSnapshotBuilder, selectLocalDeviceRecord } = require('./
 const { customPricingPath } = require('../shared/tokscaleConfig');
 const { applyCustomPricing, normalizeCustomPricingSetting } = require('../shared/tokscaleCustomPricing');
 const { claudeWebCookie, deepseekToken, fetchClaudeLimits, normalizeClaudeWebCookieInput, normalizeLimitsRefreshMode, normalizeLimitsRefreshMs, parseBoolean, parseLimitProviders, runCodexLogin, minimaxToken, copilotToken, zaiToken, zaiRegion, zaiTeamToken, volcengineCredentials, qoderCookie, traeAccessToken, traeDeviceId, commandcodeCookie, kimiToken, kimiWebToken, ollamaSessionCookie, zedCookie, alibabaCookie, alibabaVariant, normalizeAlibabaCookieHeader } = require('../shared/limits/collector');
+const { geminiCookie } = require('../shared/providers/gemini/limits');
+const { museWebCookie } = require('../shared/providers/muse/limits');
+const { stepfunToken } = require('../shared/providers/stepfun/limits');
+const { vercelApiKey } = require('../shared/providers/vercel/limits');
 const { discoverZcodeConnection } = require('../shared/providers/zai/zcodeDiscovery');
 const { fetchOllamaLimits, rememberOllamaValidation } = require('../shared/providers/ollama/limits');
 const { copilotLoginErrorMessage, isAllowedVerificationUrl, runCopilotDeviceFlowLogin } = require('../shared/providers/copilot/deviceFlow');
@@ -3782,6 +3786,26 @@ function settingsForRenderer() {
     : qoderCookie(process.env)
       ? 'env'
       : '';
+  const geminiCookieSource = settings?.geminiCookie
+    ? 'settings'
+    : geminiCookie(process.env)
+      ? 'env'
+      : '';
+  const museWebCookieSource = settings?.museWebCookie
+    ? 'settings'
+    : museWebCookie(process.env)
+      ? 'env'
+      : '';
+  const stepfunTokenSource = settings?.stepfunToken
+    ? 'settings'
+    : stepfunToken(process.env)
+      ? 'env'
+      : '';
+  const vercelApiKeySource = settings?.vercelApiKey
+    ? 'settings'
+    : vercelApiKey(process.env)
+      ? 'env'
+      : '';
   const traeAccessTokenSource = settings?.traeAccessToken
     ? 'settings'
     : traeAccessToken(process.env)
@@ -3844,6 +3868,11 @@ function settingsForRenderer() {
     alibabaCookie: settings?.alibabaCookie ? 'set' : '',
     alibabaVariant: normalizeAlibabaVariant(settings?.alibabaVariant),
     qoderCookie: settings?.qoderCookie ? 'set' : '',
+    geminiCookie: settings?.geminiCookie ? 'set' : '',
+    geminiAccountIndex: settings?.geminiAccountIndex ? 'set' : '',
+    museWebCookie: settings?.museWebCookie ? 'set' : '',
+    stepfunToken: settings?.stepfunToken ? 'set' : '',
+    vercelApiKey: settings?.vercelApiKey ? 'set' : '',
     traeAccessToken: settings?.traeAccessToken ? 'set' : '',
     traeDeviceId: settings?.traeDeviceId ? 'set' : '',
     zedCookie: settings?.zedCookie ? 'set' : '',
@@ -3883,6 +3912,15 @@ function settingsForRenderer() {
     volcengineCredentialsSource,
     qoderCookieConfigured: Boolean(currentQoderCookie()),
     qoderCookieSource,
+    geminiCookieConfigured: Boolean(settings?.geminiCookie || geminiCookie(process.env)),
+    geminiCookieSource,
+    geminiAccountIndexSet: Boolean(settings?.geminiAccountIndex),
+    museWebCookieConfigured: Boolean(settings?.museWebCookie || museWebCookie(process.env)),
+    museWebCookieSource,
+    stepfunTokenConfigured: Boolean(settings?.stepfunToken || stepfunToken(process.env)),
+    stepfunTokenSource,
+    vercelApiKeyConfigured: Boolean(settings?.vercelApiKey || vercelApiKey(process.env)),
+    vercelApiKeySource,
     traeAccessTokenConfigured: Boolean(currentTraeAccessToken()),
     traeAccessTokenSource,
     zedCookieConfigured: Boolean(currentZedCookie()),

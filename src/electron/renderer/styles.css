@@ -3570,6 +3570,8 @@ html.is-windows .settings-panel select option {
 .row-icon-ernie      { -webkit-mask-image: url(../../../assets/icons/ernie.svg);         mask-image: url(../../../assets/icons/ernie.svg); }
 .row-icon-longcat    { -webkit-mask-image: url(../../../assets/icons/longcat.svg);       mask-image: url(../../../assets/icons/longcat.svg); }
 .row-icon-stepfun    { -webkit-mask-image: url(../../../assets/icons/stepfun.svg);       mask-image: url(../../../assets/icons/stepfun.svg); }
+.row-icon-muse       { -webkit-mask-image: url(../../../assets/icons/muse.svg);          mask-image: url(../../../assets/icons/muse.svg); }
+.row-icon-vercel     { -webkit-mask-image: url(../../../assets/icons/vercel.svg);        mask-image: url(../../../assets/icons/vercel.svg); }
 .row-icon-nvidia     { -webkit-mask-image: url(../../../assets/icons/nvidia.svg);        mask-image: url(../../../assets/icons/nvidia.svg); }
 .row-icon-devin      { -webkit-mask-image: url(../../../assets/icons/devin.svg);         mask-image: url(../../../assets/icons/devin.svg); }
 .row-icon-thinkingmachines { -webkit-mask-image: url(../../../assets/icons/thinkingmachines.svg); mask-image: url(../../../assets/icons/thinkingmachines.svg); }
@@ -5445,7 +5447,10 @@ html.is-windows .limit-live-badge {
 #ollamaManualPanel,
 #mimoManualPanel,
 #kimiManualPanel,
-#copilotManualPanel {
+#copilotManualPanel,
+#geminiManualPanel,
+#stepfunManualPanel,
+#vercelManualPanel {
   min-width: 0;
 }
 #claudeManualPanel > .accordion-animation-inner,
@@ -5463,7 +5468,10 @@ html.is-windows .limit-live-badge {
 #ollamaManualPanel > .accordion-animation-inner,
 #mimoManualPanel > .accordion-animation-inner,
 #kimiManualPanel > .accordion-animation-inner,
-#alibabaManualPanel > .accordion-animation-inner {
+#alibabaManualPanel > .accordion-animation-inner,
+#geminiManualPanel > .accordion-animation-inner,
+#stepfunManualPanel > .accordion-animation-inner,
+#vercelManualPanel > .accordion-animation-inner {
   display: grid;
   min-width: 0;
   gap: 8px;
