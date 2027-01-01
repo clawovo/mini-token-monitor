@@ -1,75 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://clawovo.github.io/mini-token-monitor/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://clawovo.github.io/mini-token-monitor/"/>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://clawovo.github.io/mini-token-monitor/en/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://clawovo.github.io/mini-token-monitor/"/>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://clawovo.github.io/mini-token-monitor/blog/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/blog/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/blog/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://clawovo.github.io/mini-token-monitor/blog/"/>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://clawovo.github.io/mini-token-monitor/en/blog/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/blog/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/blog/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://clawovo.github.io/mini-token-monitor/blog/"/>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://clawovo.github.io/mini-token-monitor/blog/v0.1.6-release/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/blog/v0.1.6-release/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/blog/v0.1.6-release/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://clawovo.github.io/mini-token-monitor/blog/v0.1.6-release/"/>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://clawovo.github.io/mini-token-monitor/en/blog/v0.1.6-release/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/blog/v0.1.6-release/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/blog/v0.1.6-release/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://clawovo.github.io/mini-token-monitor/blog/v0.1.6-release/"/>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://clawovo.github.io/mini-token-monitor/changelog/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/changelog/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/changelog/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://clawovo.github.io/mini-token-monitor/changelog/"/>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://clawovo.github.io/mini-token-monitor/en/changelog/</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/changelog/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/changelog/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://clawovo.github.io/mini-token-monitor/changelog/"/>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2027-01-02</lastmod>
   </url>
 </urlset>
