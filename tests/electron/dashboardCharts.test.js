@@ -7,7 +7,7 @@ const test = require('node:test');
 
 const charts = require('../../src/electron/renderer/usageCharts');
 const {
-  clientColors, fallbackModelColors, modelVendorFor, modelColor, clampDaily,
+  clientColors, fallbackModelColors, modelVendorFor, modelColor, clampDaily, mergeModelRows, modelIdentityKey,
   dailyBarsChart, candleChart, contribHeatmap, statsCards,
   barsChartSvg, candleChartSvg, heatmapSvg, statsCardsHtml, statCardColumnWidths
 } = charts;
@@ -92,6 +92,33 @@ test('modelVendorFor maps families and modelColor falls back deterministically',
   assert.equal(modelColor('claude-opus'), clientColors.claude);
   assert.equal(modelColor('hy3'), clientColors.hunyuan);
   assert.equal(modelColor('totally-unknown'), modelColor('totally-unknown')); // stable
+});
+
+test('model rows auto-merge across channel spellings', () => {
+  const merged = mergeModelRows([
+    { key: 'openrouter/claude-sonnet-4.5-20250929', name: 'openrouter/claude-sonnet-4.5-20250929', value: 4000000, cost: 12, unattributed: false, color: '#111', cacheReadTokens: 10, cacheWriteTokens: 0, outputTokens: 4, unclassifiedTokens: 0 },
+    { key: 'claude-sonnet-4.5', name: 'claude-sonnet-4.5', value: 2500000, cost: 8, unattributed: false, color: '#222', cacheReadTokens: 5, cacheWriteTokens: 2, outputTokens: 3, unclassifiedTokens: 1 },
+    { key: 'kimi-k2', name: 'kimi-k2', value: 900, cost: 0.5, unattributed: false, color: '#333', cacheReadTokens: 0, cacheWriteTokens: 0, outputTokens: 0, unclassifiedTokens: 0 },
+    { key: '__unattributed__', name: 'unattributed', value: 7, cost: 0, unattributed: true, color: '#444', cacheReadTokens: 0, cacheWriteTokens: 0, outputTokens: 0, unclassifiedTokens: 0 }
+  ]);
+  // Two channel spellings of one model become one row with the shortest name,
+  // summed values, and the dominant member's color.
+  assert.equal(merged.length, 3);
+  const sonnet = merged.find((row) => row.name === 'claude-sonnet-4.5');
+  assert.ok(sonnet);
+  assert.equal(sonnet.value, 6500000);
+  assert.equal(sonnet.cost, 20);
+  assert.equal(sonnet.color, '#111');
+  assert.equal(sonnet.cacheReadTokens, 15);
+  assert.equal(sonnet.outputTokens, 7);
+  assert.equal(sonnet.unclassifiedTokens, 1);
+  // Singleton and unattributed rows pass through untouched.
+  assert.ok(merged.some((row) => row.name === 'kimi-k2' && row.value === 900));
+  assert.ok(merged.some((row) => row.unattributed && row.value === 7));
+  // Versioned and latest spellings also fold in.
+  assert.equal(modelIdentityKey('openrouter/claude-sonnet-4.5-20250929'), modelIdentityKey('claude-sonnet-4.5'));
+  assert.equal(modelIdentityKey('qwen/qwen3-max-v1'), modelIdentityKey('qwen3-max'));
+  assert.equal(modelIdentityKey('deepseek-chat-latest'), 'deepseek-chat');
 });
 
 test('clampDaily keeps the last N days, or all for falsy/all', () => {

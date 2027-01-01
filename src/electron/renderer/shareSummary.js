@@ -152,13 +152,17 @@
     const tools = named.length === 0
       ? ''
       : named.join(' · ') + (extra > 0 ? ` ${t('share.caption.more', { count: extra })}` : '');
-    return t(tools ? 'share.caption' : 'share.caption.noTools', {
+    const base = t(tools ? 'share.caption' : 'share.caption.noTools', {
       period: summary.periodLabel,
       tokens: formatTokens(summary.totalTokens),
       cost: formatCost(summary.costUsd),
       tools,
       repo
     });
+    const subscription = String(options.subscriptionValue || '').trim();
+    // The ROI line is the share-worthy punchline: what the plan returned in
+    // API-equivalent value this period.
+    return subscription ? `${base} · ${subscription}` : base;
   }
 
   return {

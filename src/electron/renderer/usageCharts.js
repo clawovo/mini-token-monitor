@@ -632,11 +632,68 @@
     return rounded;
   }
 
+// Auto-merge key: the model identity without the channel spelling around it.
+// Strips an OpenRouter-style vendor prefix and date-stamped or versioned
+// suffixes, so openrouter/claude-sonnet-4.5-20250929 and claude-sonnet-4.5 read
+// as one model. Channel and billing data stay intact — this is display
+// consolidation, not a re-attribution.
+  function modelIdentityKey(model) {
+  const raw = String(model || '').trim().toLowerCase();
+  if (!raw) return raw;
+  let key = raw.includes('/') ? raw.slice(raw.lastIndexOf('/') + 1) : raw;
+  key = key.replace(/-\d{8}(?=\.?\d|$)/g, '');
+  key = key.replace(/-v\d+(?=\.?\d|$)/g, '');
+  key = key.replace(/-latest$/g, '');
+  return key;
+}
+
+// Merge rows that share an identity key: the shortest member's name becomes the
+// display name (the shortest spelling is the vendor's own), values and cost and
+// token components sum, and the color follows the largest member so the merged
+// row still reads as the dominant vendor.
+  function mergeModelRows(rows) {
+  const groups = new Map();
+  for (const row of rows) {
+    if (row.unattributed) {
+      groups.set(row.key, [row]);
+      continue;
+    }
+    const identity = modelIdentityKey(row.name);
+    const bucket = groups.get(identity);
+    if (bucket) bucket.push(row);
+    else groups.set(identity, [row]);
+  }
+  const merged = [];
+  for (const members of groups.values()) {
+    if (members.length === 1) {
+      merged.push(members[0]);
+      continue;
+    }
+    const dominant = members.reduce((best, row) => (row.value > best.value ? row : best), members[0]);
+    const name = members.reduce((shortest, row) => (row.name.length < shortest.name.length ? row : shortest), members[0]).name;
+    merged.push({
+      key: dominant.key,
+      name,
+      value: members.reduce((sum, row) => sum + row.value, 0),
+      cost: members.reduce((sum, row) => sum + row.cost, 0),
+      unattributed: false,
+      color: dominant.color,
+      stale: false,
+      cacheReadTokens: members.reduce((sum, row) => sum + row.cacheReadTokens, 0),
+      cacheWriteTokens: members.reduce((sum, row) => sum + row.cacheWriteTokens, 0),
+      outputTokens: members.reduce((sum, row) => sum + row.outputTokens, 0),
+      unclassifiedTokens: members.reduce((sum, row) => sum + row.unclassifiedTokens, 0)
+    });
+  }
+  return merged;
+}
+
   return {
     localDayKey, weekStartKey, dailyBarsChart, candleChart, computeHeatmapIntensities, contribHeatmap, rollingYearHeatmap, statsCards, sparklinePreview,
     areaLineChart, areaLineSvg,
     selectPreviewSeries, patchTodayBar, sparklineSvg,
-    clientColors, fallbackModelColors, modelVendorFor, modelColor, clampDaily,
+    mergeModelRows, modelIdentityKey,
+  clientColors, fallbackModelColors, modelVendorFor, modelColor, clampDaily,
     barsChartSvg, candleChartSvg, heatmapSvg, statsCardsHtml, statCardColumnWidths
   };
 });

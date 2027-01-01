@@ -12,7 +12,7 @@ const {
 // than at its first use below because the icon tables are derived from it.
 const { LIMIT_PROVIDER_CATALOG: LIMIT_PROVIDERS, LIMIT_PROVIDER_IDS } = window.TokenMonitorLimitProviders;
 const reasonixSessionGuard = window.TokenMonitorReasonixSessionGuard;
-const { clientColors, fallbackModelColors, modelVendorFor, modelColor } = window.TokenMonitorUsageCharts;
+const { clientColors, fallbackModelColors, modelVendorFor, modelColor, mergeModelRows } = window.TokenMonitorUsageCharts;
 const motionPreferenceApi = window.TokenMonitorMotionPreference;
 const windowsGlassApi = window.TokenMonitorWindowsGlass;
 const glassRenderingApi = window.TokenMonitorGlassRendering;
@@ -2626,8 +2626,9 @@ function toolRowsForPeriod(period) {
   return deviceRowsForPeriod();
 }
 
+
 function modelRowsForPeriod(period, rankingMetric = state.settings?.modelRankingMetric) {
-  const modelRows = periodAttributionRows(period, period?.models, period?.modelCosts).map(({ key: model, value, cost, unattributed }) => ({
+  const modelRows = mergeModelRows(periodAttributionRows(period, period?.models, period?.modelCosts).map(({ key: model, value, cost, unattributed }) => ({
     key: model,
     name: model === usageAttributionRowsApi.UNATTRIBUTED_KEY ? t('dashboard.tooltip.unclassified') : model,
     value,
@@ -2639,7 +2640,7 @@ function modelRowsForPeriod(period, rankingMetric = state.settings?.modelRanking
     cacheWriteTokens: attributionComponent(period, 'modelCacheWrites', model),
     outputTokens: attributionComponent(period, 'modelOutputs', model),
     unclassifiedTokens: attributionComponent(period, 'modelUnclassifiedTokens', model)
-  }));
+  })));
   if (modelRows.length > 0) {
     return usageAttributionRowsApi.rankRowsWithValues(modelRows, rankingMetric);
   }
@@ -18605,6 +18606,34 @@ function shareLimitRows() {
 // Everything the card needs, read from the surface the user is looking at.
 // Derived periods already wrote their snapshot into state.stats.periods, so the
 // share sheet follows the period tabs without a second history fetch.
+// The share caption's ROI punchline: the tracked subscription whose month cost
+// the usage best justifies. Uses the same rollup the subscription tooltips use
+// and needs both a price and a mapped client's month cost to say anything.
+function shareSubscriptionValueLine() {
+  const today = new Date();
+  let best = null;
+  for (const subscription of subscriptionList()) {
+    const providerId = String(subscription?.provider || '').toLowerCase();
+    if (!catalogClientIds.has(providerId)) continue;
+    const rollup = subscriptionApi.providerRollup(subscriptionList(), providerId, currencyApi, today);
+    if (!(rollup.monthlyUsd > 0)) continue;
+    const usageCostUsd = subscriptionUsageCostUsd(providerId);
+    if (usageCostUsd === null) continue;
+    const multiple = subscriptionApi.valueMultiple(rollup.monthlyUsd, usageCostUsd);
+    if (multiple === null || multiple <= 1) continue;
+    if (!best || multiple > best.multiple) {
+      best = { providerId, monthlyUsd: rollup.monthlyUsd, usageCostUsd, multiple };
+    }
+  }
+  if (!best) return '';
+  return t('share.caption.subscription', {
+    plan: subscriptionProviderLabel(best.providerId),
+    price: formatCost(best.monthlyUsd),
+    value: formatCost(best.usageCostUsd),
+    multiple: best.multiple.toFixed(1)
+  });
+}
+
 function buildShareCardData() {
   const period = state.stats?.periods?.[state.period] || { totalTokens: 0, costUsd: 0 };
   const today = state.stats?.periods?.today;
@@ -18637,7 +18666,8 @@ function buildShareCardData() {
     preferredMode: themePresetsApi.isLightHex(resolvedThemeColor('bg')) ? 'light' : 'dark',
     icons: trayProviderImages,
     modelPills: SHARE_MODEL_SPOTLIGHT,
-    counts: { tools: KNOWN_CLIENTS.length, providers: LIMIT_PROVIDERS.length }
+    counts: { tools: KNOWN_CLIENTS.length, providers: LIMIT_PROVIDERS.length },
+    subscriptionValue: shareSubscriptionValueLine()
   };
 }
 

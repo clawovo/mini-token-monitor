@@ -64,6 +64,7 @@
       icons: {},
       modelPills: [],
       counts: { tools: 0, providers: 0 },
+      subscriptionValue: '',
       dataUrl: '',
       busy: false,
       statusKey: '',
@@ -132,6 +133,7 @@
         }),
         modelPills: state.modelPills,
         modelsTrackedLabel: translate('share.card.modelsTracked'),
+        subscriptionValue: state.subscriptionValue || '',
         moreModelsLabel: translate('share.card.moreModels'),
         formatTokens,
         formatCost,
@@ -234,7 +236,8 @@
         t: translate,
         formatTokens,
         formatCost,
-        repo
+        repo,
+        subscriptionValue: state.subscriptionValue || ''
       });
     }
 
@@ -372,6 +375,7 @@
       state.icons = data.icons || {};
       state.modelPills = Array.isArray(data.modelPills) ? data.modelPills : [];
       state.counts = data.counts || state.counts;
+      state.subscriptionValue = typeof data.subscriptionValue === 'string' ? data.subscriptionValue : '';
       state.accent = data.accent || state.accent;
       state.mode = state.modeTouched
         ? state.mode
@@ -407,6 +411,7 @@
       state.icons = data.icons || state.icons;
       state.modelPills = Array.isArray(data.modelPills) ? data.modelPills : state.modelPills;
       state.counts = data.counts || state.counts;
+      state.subscriptionValue = typeof data.subscriptionValue === 'string' ? data.subscriptionValue : state.subscriptionValue;
       state.accent = data.accent || state.accent;
       render();
     }
