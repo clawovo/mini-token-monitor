@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN" data-page="zh-blog-article" data-alt-href="/mini-token-monitor/en/blog/v0.1.6-release/">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>v0.1.6 发布：43 款 AI 工具 · 29 家额度提供商 · 14 天本机额度历史 · Mini Token Monitor</title>
+  <meta name="description" content="Mini Token Monitor v0.1.6 发布：新增 13 款 AI 工具、6 类模型品牌识别、5 家额度提供商；14 天本机额度历史与耗尽预测；模型行自动合并；OpenCode 子任务会话归位。" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="canonical" href="https://clawovo.github.io/mini-token-monitor/blog/v0.1.6-release/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/blog/v0.1.6-release/" />
+  <link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/blog/v0.1.6-release/" />
+  <link rel="icon" type="image/svg+xml" href="/mini-token-monitor/favicon.svg" />
+  <link rel="icon" type="image/png" href="/mini-token-monitor/img/icon.png" />
+  <link rel="stylesheet" href="/mini-token-monitor/style.css" />
+  <script src="/mini-token-monitor/theme.js" defer></script>
+  <script src="/mini-token-monitor/lang.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/mini-token-monitor/"><img src="/mini-token-monitor/img/icon.png" alt="Mini Token Monitor Logo" /><span>Mini Token Monitor</span></a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/mini-token-monitor/#features">核心功能</a>
+        <a href="/mini-token-monitor/#downloads">下载安装</a>
+        <a href="/mini-token-monitor/changelog/">更新日志</a>
+        <a href="/mini-token-monitor/blog/" style="color:var(--ink);font-weight:650;">发布博客</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="icon-btn" href="/mini-token-monitor/en/blog/v0.1.6-release/" data-lang-switch="en" aria-label="Switch to English">EN</a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <article class="article-shell">
+        <a class="article-back" href="/mini-token-monitor/blog/">← 返回发布博客</a>
+
+        <header class="article-header">
+          <div class="article-meta">
+            <span class="blog-tag">版本发布</span>
+            <span class="blog-tag">大模型覆盖</span>
+            <span>2027-01-01</span>
+            <span>·</span>
+            <span>约 6 分钟阅读</span>
+          </div>
+          <h1>v0.1.6 发布：43 款 AI 工具、29 家额度提供商与 14 天本机额度历史</h1>
+          <p class="article-lead">
+            这次更新把工具覆盖从 30 款扩到 43 款、额度提供商从 24 家扩到 29 家，并把最想要的两个能力补齐：本机 14 天额度历史（带耗尽预测）与模型行自动合并。以下拆解六个改动点与背后的取舍。
+          </p>
+        </header>
+
+        <figure class="article-figure">
+          <img src="/mini-token-monitor/img/promo-0.1.6.png" alt="Mini Token Monitor v0.1.6 功能总览" />
+          <figcaption>v0.1.6 发布概览：13 款新工具、5 家新额度提供商、14 天本机额度历史</figcaption>
+        </figure>
+
+        <div class="article-body">
+          <h2><span class="pattern-badge">01</span> 新增 13 款 AI 工具（总计 43 款）</h2>
+          <p>
+            新工具全部走 vendored tokscale 解析器，无需额外适配即可被采集：<strong>Gemini CLI、Amp、Oh My Pi、OmO Native、Goose、MiniMax Code、Jcode、Junie、OpenCodeReview、Augment Code、fx、Prime Agent、Devin（CLI 与桌面版）</strong>。
+          </p>
+          <ul>
+            <li><strong>Oh My Pi 从 Pi 拆分</strong>：tokscale 一直单独解析 <code>~/.omp</code>，此前被折叠进 Pi 行；现在两者各自成行、各自统计。</li>
+            <li><strong>Devin 用伞形 id</strong>：tokscale 只有 <code>devin-cli</code> 与 <code>devin-desktop</code> 两个 id，拒绝裸 <code>devin</code>；采集器自动展开为这两个 id，再把结果折回品牌行。</li>
+            <li><strong>Mistral Vibe 暂缓</strong>：vendored 二进制尚无 vibe 解析器，等二进制更新后再接入，避免扫描直接报错。</li>
+          </ul>
+          <div class="source-links">
+            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/src/shared/clientCatalog.js" target="_blank" rel="noopener">clientCatalog.js ↗</a>
+            <a href="https://github.com/clawovo/mini-token-monitor/commit/10261d1" target="_blank" rel="noopener">commit 10261d1 ↗</a>
+          </div>
+
+          <h2><span class="pattern-badge">02</span> 模型品牌识别扩展 + 模型行自动合并</h2>
+          <p>
+            模型归属决定图标、颜色与分项统计的准确性。这次新增了 6 类品牌识别，并让「同一模型的不同写法」合并成一行。
+          </p>
+          <ul>
+            <li><strong>新品牌</strong>：百度 ERNIE、美团 LongCat、阶跃 StepFun、NVIDIA Nemotron、Devin/SWE、Thinking Machines（Inkling）；同时补上 Kimi 裸 <code>k2/k3</code>、Qwen <code>qmodel</code> 与 Muse Wonder/Glimmer/Image/Voice 系列的识别。</li>
+            <li><strong>自动合并</strong>：<code>openrouter/claude-sonnet-4.5-20250929</code> 与 <code>claude-sonnet-4.5</code> 现在读作一行——显示名取最短写法、数值求和、颜色跟随占比最大的成员。渠道前缀与日期戳剥离，但<strong>计费数据不动</strong>：这是展示合并，不是重新归因。</li>
+          </ul>
+          <div class="source-links">
+            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/src/electron/renderer/usageCharts.js" target="_blank" rel="noopener">usageCharts.js ↗</a>
+          </div>
+
+          <h2><span class="pattern-badge">03</span> 新增 5 家额度提供商（总计 29 家）</h2>
+          <p>
+            额度覆盖补上五类常用的账号体系，接入方式分「自动」与「手动」两档：
+          </p>
+          <ul>
+            <li><strong>自动读取</strong>：<strong>Hermes</strong>（读 <code>~/.hermes/auth.json</code> 的门户凭据）与 <strong>Muse</strong>（读已登录的 <code>muse usage</code> CLI），无需任何额外配置。</li>
+            <li><strong>手动凭据</strong>：<strong>Gemini</strong>（网页版 Cookie，支持 <code>/u/N</code> 多账号编号）、<strong>StepFun</strong>（Oasis-Token）、<strong>Vercel AI Gateway</strong>（API Key，读余额、Token Pass 月度额度与 5 小时窗口）。</li>
+            <li><strong>五语言设置面板</strong>：每个手动凭据都有分步指引；设置界面同步扩展到 zh-CN / zh-TW / ja / ko。</li>
+          </ul>
+          <div class="source-links">
+            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/src/shared/limits/providers.js" target="_blank" rel="noopener">limits/providers.js ↗</a>
+            <a href="https://github.com/clawovo/mini-token-monitor/commit/45564a9" target="_blank" rel="noopener">commit 45564a9 ↗</a>
+          </div>
+
+          <h2><span class="pattern-badge">04</span> 14 天本机额度历史 + 耗尽预测</h2>
+          <p>
+            这是最想要的能力：额度条只剩一个静态百分比，而「还能撑多久」才是真正的问题。
+          </p>
+          <ul>
+            <li><strong>每小时一个采样点</strong>：每次额度刷新落一条记录，按账号隔离；同小时重复刷新只更新当小时样本。</li>
+            <li><strong>只存本机</strong>：历史存在应用的 userData 目录，<strong>永不上传</strong>，与整个应用的隐私边界一致。</li>
+            <li><strong>耗尽预测（ETA）</strong>：取最近 24 小时样本做线性读取——剩余百分比斜率 × 当前余量。设计上刻意保守：样本不足、时间跨度太短、斜率为正（那是重置不是消耗）都拒绝预测；预测超过保留窗口同样不显示。</li>
+            <li><strong>展示</strong>：历史足够的额度行内嵌走势图 + ETA 文案，随每次完整统计推送刷新，不单独轮询。</li>
+          </ul>
+          <div class="source-links">
+            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/src/electron/limitsHistory.js" target="_blank" rel="noopener">limitsHistory.js ↗</a>
+            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/src/shared/limitsHistoryEstimate.js" target="_blank" rel="noopener">limitsHistoryEstimate.js ↗</a>
+            <a href="https://github.com/clawovo/mini-token-monitor/commit/ec7b36b" target="_blank" rel="noopener">commit ec7b36b ↗</a>
+          </div>
+
+          <h2><span class="pattern-badge">05</span> 订阅回本接入分享配文</h2>
+          <p>
+            订阅 tooltip 里早就有「本月 API 等价用量 vs 订阅费」的回本倍数；这次把它接进<strong>分享配文</strong>——挑出倍数最高的方案，一句话写进分享文案。晒用量变成晒价值：不只是「这个月烧了多少 token」，而是「$200 的订阅换回了 $1,284 的 API 等价用量，6.4× 回本」。
+          </p>
+
+          <h2><span class="pattern-badge">06</span> 两处修复：OpenCode 子任务归位 + 分享卡片品牌标记</h2>
+          <ul>
+            <li><strong>OpenCode 子任务会话</strong>：读取可选的 <code>parent_id</code> 列（session_v2 与 legacy session），子任务会话标记为「子任务」并紧跟父会话排序，不再散落在 token 排序的随机位置。</li>
+            <li><strong>分享卡片品牌标记</strong>：应用图标与标题栏早就是「M」，分享卡却还在用旧 Σ；这次统一为几何绘制的 M，连托盘 provider 徽标一起改。</li>
+          </ul>
+        </div>
+
+        <aside class="article-cta">
+          <h3>下载 v0.1.6</h3>
+          <p>
+            全部改动内置于 <strong>Mini Token Monitor v0.1.6</strong>（macOS Apple Silicon，MIT 开源）。DMG 与 ZIP 均已发布在 GitHub Releases，历史版本与更新日志随时可查。
+          </p>
+          <div class="article-cta-actions">
+            <a class="is-primary" href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6-arm64.dmg">下载 DMG →</a>
+            <a href="https://github.com/clawovo/mini-token-monitor/releases/tag/v0.1.6" target="_blank" rel="noopener">GitHub Releases ↗</a>
+            <a href="/mini-token-monitor/changelog/">更新日志 →</a>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer-mini">
+    <div class="container">
+      <a href="/mini-token-monitor/">首页</a> · <a href="/mini-token-monitor/blog/">全部文章</a> · <a href="https://github.com/clawovo/mini-token-monitor" target="_blank" rel="noopener">GitHub</a> · <a href="/mini-token-monitor/en/blog/v0.1.6-release/" data-lang-switch="en">Read in English</a>
+    </div>
+  </footer>
+</body>
+</html>
