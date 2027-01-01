@@ -1,40 +1,28 @@
 <!doctype html>
-<html lang="en" data-page="en-blog-article" data-alt-href="/mini-token-monitor/blog/v0.1.6-release/">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>v0.1.6 release: 43 AI tools, 29 quota providers, 14-day local quota history · Mini Token Monitor</title>
-  <meta name="description" content="Mini Token Monitor v0.1.6: 13 new AI tools, 6 model brand families, 5 new quota providers; a local 14-day quota history with depletion ETA; auto-merged model rows; OpenCode subagent folding." />
-  <meta name="color-scheme" content="light dark" />
-  <link rel="canonical" href="https://clawovo.github.io/mini-token-monitor/en/blog/v0.1.6-release/" />
-  <link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/blog/v0.1.6-release/" />
-  <link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/blog/v0.1.6-release/" />
-  <link rel="icon" type="image/svg+xml" href="/mini-token-monitor/favicon.svg" />
-  <link rel="icon" type="image/png" href="/mini-token-monitor/img/icon.png" />
-  <link rel="stylesheet" href="/mini-token-monitor/style.css" />
-  <script src="/mini-token-monitor/theme.js" defer></script>
-  <script src="/mini-token-monitor/lang.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v0.1.6 release: 43 AI tools, 29 quota providers, 14-day local quota history · Mini Token Monitor</title>
+<meta name="description" content="Mini Token Monitor v0.1.6: 13 new AI tools, 6 model brand families, 5 new quota providers; a local 14-day quota history with depletion ETA; auto-merged model rows; OpenCode subagent folding.">
+<link rel="canonical" href="https://clawovo.github.io/mini-token-monitor/en/blog/v0.1.6-release/">
+<link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/blog/v0.1.6-release/">
+<link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/blog/v0.1.6-release/">
+<link rel="icon" href="/mini-token-monitor/favicon.svg">
+<link rel="stylesheet" href="/mini-token-monitor/style.css">
+<script src="/mini-token-monitor/theme.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="/mini-token-monitor/en/"><img src="/mini-token-monitor/img/icon.png" alt="Mini Token Monitor Logo" /><span>Mini Token Monitor</span></a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="/mini-token-monitor/en/#features">Features</a>
-        <a href="/mini-token-monitor/en/#downloads">Download</a>
-        <a href="/mini-token-monitor/en/changelog/">Changelog</a>
-        <a href="/mini-token-monitor/en/blog/" style="color:var(--ink);font-weight:650;">Release blog</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="icon-btn" href="/mini-token-monitor/blog/v0.1.6-release/" data-lang-switch="zh" aria-label="切换到中文">中文</a>
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="section">
+<header class="top"><div class="container bar">
+ <a class="brand" href="/mini-token-monitor/en/"><img src="/mini-token-monitor/img/mark.png" width="36" height="36" alt="">Mini Token Monitor</a>
+ <nav id="navigation"><a href="/mini-token-monitor/en/#showcase">Live demo</a><a href="/mini-token-monitor/en/#features">Features</a><a href="/mini-token-monitor/en/#downloads">Download</a><a href="/mini-token-monitor/en/changelog/">Changelog</a><a href="/mini-token-monitor/en/blog/">Blog</a><a href="/mini-token-monitor/en/#faq">FAQ</a></nav>
+ <div class="actions">
+ <a href="/mini-token-monitor/blog/v0.1.6-release/" hreflang="zh-CN" id="lang">中文</a>
+ <button id="theme" aria-label="Toggle theme">◐</button>
+ <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu">☰</button>
+ </div>
+</div></header>
+<main class="section">
     <div class="container">
       <article class="article-shell">
         <a class="article-back" href="/mini-token-monitor/en/blog/">← Back to the release blog</a>
@@ -49,14 +37,11 @@
           </div>
           <h1>v0.1.6: 43 AI tools, 29 quota providers, and a 14-day local quota history</h1>
           <p class="article-lead">
-            This release grows tool coverage from 30 to 43, quota providers from 24 to 29, and ships the two most-requested capabilities: a local 14-day quota history with depletion ETA, and auto-merged model rows. Six changes, with the reasoning behind each.
+            This release grows tool coverage from 30 to 43, quota providers from 24 to 29, and ships two new features: a local 14-day quota history with depletion ETA, and auto-merged model rows. Six changes, with the reasoning behind each.
           </p>
         </header>
 
-        <figure class="article-figure">
-          <img src="/mini-token-monitor/img/promo-0.1.6.png" alt="Mini Token Monitor v0.1.6 overview" />
-          <figcaption>v0.1.6 at a glance: 13 new tools, 5 new quota providers, 14-day local quota history</figcaption>
-        </figure>
+        <a class="try" href="/mini-token-monitor/en/#showcase">Try these features in the widget →</a>
 
         <div class="article-body">
           <h2><span class="pattern-badge">01</span> 13 new AI tools (43 tracked)</h2>
@@ -69,7 +54,7 @@
             <li><strong>Mistral Vibe deferred</strong>: the vendored binary has no vibe parser yet — adding the row now would make every scan exit 2. It lands when the binary gains the parser.</li>
           </ul>
           <div class="source-links">
-            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/src/shared/clientCatalog.js" target="_blank" rel="noopener">clientCatalog.js ↗</a>
+            <a href="https://github.com/clawovo/mini-token-monitor/blob/v0.1.6/src/shared/clientCatalog.js" target="_blank" rel="noopener">clientCatalog.js ↗</a>
             <a href="https://github.com/clawovo/mini-token-monitor/commit/10261d1" target="_blank" rel="noopener">commit 10261d1 ↗</a>
           </div>
 
@@ -82,7 +67,7 @@
             <li><strong>Auto-merge</strong>: <code>openrouter/claude-sonnet-4.5-20250929</code> and <code>claude-sonnet-4.5</code> now read as one row — display name takes the shortest spelling, values sum, color follows the dominant member. The channel prefix and date stamp are stripped, but <strong>billing data stays intact</strong>: this is display consolidation, not re-attribution.</li>
           </ul>
           <div class="source-links">
-            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/src/electron/renderer/usageCharts.js" target="_blank" rel="noopener">usageCharts.js ↗</a>
+            <a href="https://github.com/clawovo/mini-token-monitor/blob/v0.1.6/src/electron/renderer/usageCharts.js" target="_blank" rel="noopener">usageCharts.js ↗</a>
           </div>
 
           <h2><span class="pattern-badge">03</span> 5 new quota providers (29 total)</h2>
@@ -95,7 +80,7 @@
             <li><strong>Five-locale settings</strong>: every manual credential ships step-by-step guidance; the settings UI is localized for zh-CN / zh-TW / ja / ko.</li>
           </ul>
           <div class="source-links">
-            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/src/shared/limits/providers.js" target="_blank" rel="noopener">limits/providers.js ↗</a>
+            <a href="https://github.com/clawovo/mini-token-monitor/blob/v0.1.6/src/shared/limitProviders.js" target="_blank" rel="noopener">limitProviders.js ↗</a>
             <a href="https://github.com/clawovo/mini-token-monitor/commit/45564a9" target="_blank" rel="noopener">commit 45564a9 ↗</a>
           </div>
 
@@ -105,13 +90,13 @@
           </p>
           <ul>
             <li><strong>One sample per hour</strong>: every limits refresh lands a record, isolated per account; repeated refreshes in the same hour update that hour's sample instead of duplicating it.</li>
-            <li><strong>Local only</strong>: history lives in the app's userData directory and is <strong>never uploaded</strong>, consistent with the app's entire privacy boundary.</li>
-            <li><strong>Depletion ETA</strong>: a linear reading over the newest 24 hours of samples — slope of remaining percent × current headroom. Deliberately conservative: too few samples, too short a span, a rising slope (that's a reset, not consumption), and ETAs beyond the retention window are all refused.</li>
+            <li><strong>Local only</strong>: history lives in the app's userData directory and is <strong>never uploaded</strong>, though quota checks contact the respective provider.</li>
+            <li><strong>Depletion ETA</strong>: a linear reading over the newest 24 hours of samples — current headroom divided by the hourly consumption rate. Deliberately conservative: too few samples, too short a span, a rising slope (that's a reset, not consumption), and ETAs beyond the retention window are all refused.</li>
             <li><strong>Display</strong>: quota rows with enough history embed a sparkline plus the ETA, refreshed with every full stats push — no separate polling loop.</li>
           </ul>
           <div class="source-links">
-            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/src/electron/limitsHistory.js" target="_blank" rel="noopener">limitsHistory.js ↗</a>
-            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/src/shared/limitsHistoryEstimate.js" target="_blank" rel="noopener">limitsHistoryEstimate.js ↗</a>
+            <a href="https://github.com/clawovo/mini-token-monitor/blob/v0.1.6/src/electron/limitsHistory.js" target="_blank" rel="noopener">limitsHistory.js ↗</a>
+            <a href="https://github.com/clawovo/mini-token-monitor/blob/v0.1.6/src/shared/limitsHistoryEstimate.js" target="_blank" rel="noopener">limitsHistoryEstimate.js ↗</a>
             <a href="https://github.com/clawovo/mini-token-monitor/commit/ec7b36b" target="_blank" rel="noopener">commit ec7b36b ↗</a>
           </div>
 
@@ -141,11 +126,5 @@
       </article>
     </div>
   </main>
-
-  <footer class="site-footer-mini">
-    <div class="container">
-      <a href="/mini-token-monitor/en/">Home</a> · <a href="/mini-token-monitor/en/blog/">All posts</a> · <a href="https://github.com/clawovo/mini-token-monitor" target="_blank" rel="noopener">GitHub</a> · <a href="/mini-token-monitor/blog/v0.1.6-release/" data-lang-switch="zh">中文</a>
-    </div>
-  </footer>
-</body>
-</html>
+<footer><div class="container"><a href="/mini-token-monitor/en/">Mini Token Monitor</a><a href="/mini-token-monitor/en/blog/">Blog</a><a href="/mini-token-monitor/en/changelog/">Changelog</a><a href="https://github.com/clawovo/mini-token-monitor">GitHub ↗</a><a href="https://github.com/clawovo/mini-token-monitor/blob/main/LICENSE">MIT</a></div></footer>
+</body></html>

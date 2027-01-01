@@ -1,40 +1,28 @@
 <!doctype html>
-<html lang="zh-CN" data-page="zh-blog-article" data-alt-href="/mini-token-monitor/en/blog/v0.1.6-release/">
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>v0.1.6 发布：43 款 AI 工具 · 29 家额度提供商 · 14 天本机额度历史 · Mini Token Monitor</title>
-  <meta name="description" content="Mini Token Monitor v0.1.6 发布：新增 13 款 AI 工具、6 类模型品牌识别、5 家额度提供商；14 天本机额度历史与耗尽预测；模型行自动合并；OpenCode 子任务会话归位。" />
-  <meta name="color-scheme" content="light dark" />
-  <link rel="canonical" href="https://clawovo.github.io/mini-token-monitor/blog/v0.1.6-release/" />
-  <link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/blog/v0.1.6-release/" />
-  <link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/blog/v0.1.6-release/" />
-  <link rel="icon" type="image/svg+xml" href="/mini-token-monitor/favicon.svg" />
-  <link rel="icon" type="image/png" href="/mini-token-monitor/img/icon.png" />
-  <link rel="stylesheet" href="/mini-token-monitor/style.css" />
-  <script src="/mini-token-monitor/theme.js" defer></script>
-  <script src="/mini-token-monitor/lang.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v0.1.6 发布：43 款 AI 工具 · 29 家额度提供商 · 14 天本机额度历史 · Mini Token Monitor</title>
+<meta name="description" content="Mini Token Monitor v0.1.6 发布：新增 13 款 AI 工具、6 类模型品牌识别、5 家额度提供商；14 天本机额度历史与耗尽预测；模型行自动合并；OpenCode 子任务会话归位。">
+<link rel="canonical" href="https://clawovo.github.io/mini-token-monitor/blog/v0.1.6-release/">
+<link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/blog/v0.1.6-release/">
+<link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/blog/v0.1.6-release/">
+<link rel="icon" href="/mini-token-monitor/favicon.svg">
+<link rel="stylesheet" href="/mini-token-monitor/style.css">
+<script src="/mini-token-monitor/theme.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="/mini-token-monitor/"><img src="/mini-token-monitor/img/icon.png" alt="Mini Token Monitor Logo" /><span>Mini Token Monitor</span></a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="/mini-token-monitor/#features">核心功能</a>
-        <a href="/mini-token-monitor/#downloads">下载安装</a>
-        <a href="/mini-token-monitor/changelog/">更新日志</a>
-        <a href="/mini-token-monitor/blog/" style="color:var(--ink);font-weight:650;">发布博客</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="icon-btn" href="/mini-token-monitor/en/blog/v0.1.6-release/" data-lang-switch="en" aria-label="Switch to English">EN</a>
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="section">
+<header class="top"><div class="container bar">
+ <a class="brand" href="/mini-token-monitor/"><img src="/mini-token-monitor/img/mark.png" width="36" height="36" alt="">Mini Token Monitor</a>
+ <nav id="navigation"><a href="/mini-token-monitor/#showcase">在线体验</a><a href="/mini-token-monitor/#features">核心功能</a><a href="/mini-token-monitor/#downloads">下载安装</a><a href="/mini-token-monitor/changelog/">更新日志</a><a href="/mini-token-monitor/blog/">发布博客</a><a href="/mini-token-monitor/#faq">常见问题</a></nav>
+ <div class="actions">
+ <a href="/mini-token-monitor/en/blog/v0.1.6-release/" hreflang="en" id="lang">EN</a>
+ <button id="theme" aria-label="切换主题">◐</button>
+ <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="菜单">☰</button>
+ </div>
+</div></header>
+<main class="section">
     <div class="container">
       <article class="article-shell">
         <a class="article-back" href="/mini-token-monitor/blog/">← 返回发布博客</a>
@@ -53,10 +41,7 @@
           </p>
         </header>
 
-        <figure class="article-figure">
-          <img src="/mini-token-monitor/img/promo-0.1.6.png" alt="Mini Token Monitor v0.1.6 功能总览" />
-          <figcaption>v0.1.6 发布概览：13 款新工具、5 家新额度提供商、14 天本机额度历史</figcaption>
-        </figure>
+        <a class="try" href="/mini-token-monitor/#showcase">在真实小窗中试用这些功能 →</a>
 
         <div class="article-body">
           <h2><span class="pattern-badge">01</span> 新增 13 款 AI 工具（总计 43 款）</h2>
@@ -69,7 +54,7 @@
             <li><strong>Mistral Vibe 暂缓</strong>：vendored 二进制尚无 vibe 解析器，等二进制更新后再接入，避免扫描直接报错。</li>
           </ul>
           <div class="source-links">
-            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/src/shared/clientCatalog.js" target="_blank" rel="noopener">clientCatalog.js ↗</a>
+            <a href="https://github.com/clawovo/mini-token-monitor/blob/v0.1.6/src/shared/clientCatalog.js" target="_blank" rel="noopener">clientCatalog.js ↗</a>
             <a href="https://github.com/clawovo/mini-token-monitor/commit/10261d1" target="_blank" rel="noopener">commit 10261d1 ↗</a>
           </div>
 
@@ -82,7 +67,7 @@
             <li><strong>自动合并</strong>：<code>openrouter/claude-sonnet-4.5-20250929</code> 与 <code>claude-sonnet-4.5</code> 现在读作一行——显示名取最短写法、数值求和、颜色跟随占比最大的成员。渠道前缀与日期戳剥离，但<strong>计费数据不动</strong>：这是展示合并，不是重新归因。</li>
           </ul>
           <div class="source-links">
-            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/src/electron/renderer/usageCharts.js" target="_blank" rel="noopener">usageCharts.js ↗</a>
+            <a href="https://github.com/clawovo/mini-token-monitor/blob/v0.1.6/src/electron/renderer/usageCharts.js" target="_blank" rel="noopener">usageCharts.js ↗</a>
           </div>
 
           <h2><span class="pattern-badge">03</span> 新增 5 家额度提供商（总计 29 家）</h2>
@@ -95,7 +80,7 @@
             <li><strong>五语言设置面板</strong>：每个手动凭据都有分步指引；设置界面同步扩展到 zh-CN / zh-TW / ja / ko。</li>
           </ul>
           <div class="source-links">
-            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/src/shared/limits/providers.js" target="_blank" rel="noopener">limits/providers.js ↗</a>
+            <a href="https://github.com/clawovo/mini-token-monitor/blob/v0.1.6/src/shared/limitProviders.js" target="_blank" rel="noopener">limitProviders.js ↗</a>
             <a href="https://github.com/clawovo/mini-token-monitor/commit/45564a9" target="_blank" rel="noopener">commit 45564a9 ↗</a>
           </div>
 
@@ -105,13 +90,13 @@
           </p>
           <ul>
             <li><strong>每小时一个采样点</strong>：每次额度刷新落一条记录，按账号隔离；同小时重复刷新只更新当小时样本。</li>
-            <li><strong>只存本机</strong>：历史存在应用的 userData 目录，<strong>永不上传</strong>，与整个应用的隐私边界一致。</li>
-            <li><strong>耗尽预测（ETA）</strong>：取最近 24 小时样本做线性读取——剩余百分比斜率 × 当前余量。设计上刻意保守：样本不足、时间跨度太短、斜率为正（那是重置不是消耗）都拒绝预测；预测超过保留窗口同样不显示。</li>
+            <li><strong>只存本机</strong>：历史存在应用的 userData 目录，<strong>永不上传</strong>，查询额度时会连接对应服务商。</li>
+            <li><strong>耗尽预测（ETA）</strong>：取最近 24 小时样本做线性读取——当前余量除以每小时消耗量。设计上刻意保守：样本不足、时间跨度太短、斜率为正（那是重置不是消耗）都拒绝预测；预测超过保留窗口同样不显示。</li>
             <li><strong>展示</strong>：历史足够的额度行内嵌走势图 + ETA 文案，随每次完整统计推送刷新，不单独轮询。</li>
           </ul>
           <div class="source-links">
-            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/src/electron/limitsHistory.js" target="_blank" rel="noopener">limitsHistory.js ↗</a>
-            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/src/shared/limitsHistoryEstimate.js" target="_blank" rel="noopener">limitsHistoryEstimate.js ↗</a>
+            <a href="https://github.com/clawovo/mini-token-monitor/blob/v0.1.6/src/electron/limitsHistory.js" target="_blank" rel="noopener">limitsHistory.js ↗</a>
+            <a href="https://github.com/clawovo/mini-token-monitor/blob/v0.1.6/src/shared/limitsHistoryEstimate.js" target="_blank" rel="noopener">limitsHistoryEstimate.js ↗</a>
             <a href="https://github.com/clawovo/mini-token-monitor/commit/ec7b36b" target="_blank" rel="noopener">commit ec7b36b ↗</a>
           </div>
 
@@ -141,11 +126,5 @@
       </article>
     </div>
   </main>
-
-  <footer class="site-footer-mini">
-    <div class="container">
-      <a href="/mini-token-monitor/">首页</a> · <a href="/mini-token-monitor/blog/">全部文章</a> · <a href="https://github.com/clawovo/mini-token-monitor" target="_blank" rel="noopener">GitHub</a> · <a href="/mini-token-monitor/en/blog/v0.1.6-release/" data-lang-switch="en">Read in English</a>
-    </div>
-  </footer>
-</body>
-</html>
+<footer><div class="container"><a href="/mini-token-monitor/">Mini Token Monitor</a><a href="/mini-token-monitor/blog/">发布博客</a><a href="/mini-token-monitor/changelog/">更新日志</a><a href="https://github.com/clawovo/mini-token-monitor">GitHub ↗</a><a href="https://github.com/clawovo/mini-token-monitor/blob/main/LICENSE">MIT</a></div></footer>
+</body></html>

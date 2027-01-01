@@ -1,223 +1,55 @@
 <!doctype html>
-<html lang="zh-CN" data-page="zh-home" data-alt-href="/en/">
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mini Token Monitor — 菜单栏里的 AI 用量与额度仪表 · 官网</title>
-  <meta name="description" content="Mini Token Monitor：追踪 43 款 AI 编程工具的实时 Token 用量与成本、29 家提供商的额度上限，14 天本机额度历史与耗尽预测，数据不离开本机。macOS Apple Silicon 免费开源。" />
-  <meta name="color-scheme" content="light dark" />
-  <link rel="canonical" href="https://clawovo.github.io/mini-token-monitor/" />
-  <link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/" />
-  <link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/" />
-  <link rel="icon" type="image/svg+xml" href="/mini-token-monitor/favicon.svg" />
-  <link rel="icon" type="image/png" href="/mini-token-monitor/img/icon.png" />
-  <link rel="stylesheet" href="/mini-token-monitor/style.css" />
-  <script src="/mini-token-monitor/theme.js" defer></script>
-  <script src="/mini-token-monitor/lang.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>菜单栏里的 AI 用量与剩余额度 · Mini Token Monitor</title>
+<meta name="description" content="查看 Claude Code、Codex、Cursor 等工具用了多少 Token、折合多少费用，以及下次额度重置前还能用多久。">
+<link rel="canonical" href="https://clawovo.github.io/mini-token-monitor/">
+<link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/">
+<link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/">
+<link rel="icon" href="/mini-token-monitor/favicon.svg">
+<link rel="stylesheet" href="/mini-token-monitor/style.css">
+<script src="/mini-token-monitor/theme.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand" href="/mini-token-monitor/"><img src="/mini-token-monitor/img/icon.png" alt="Mini Token Monitor Logo" /><span>Mini Token Monitor</span></a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="#features">核心功能</a>
-        <a href="#showcase">界面预览</a>
-        <a href="#downloads">下载安装</a>
-        <a href="#quickstart">快速上手</a>
-        <a href="/mini-token-monitor/blog/" style="color:var(--ink);font-weight:650;">发布博客</a>
-        <a href="/mini-token-monitor/changelog/">更新日志</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="icon-btn" href="/mini-token-monitor/en/" data-lang-switch="en" aria-label="Switch to English">EN</a>
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg>
-        </button>
-        <a class="nav-cta" href="#downloads">立即下载</a>
-        <button class="icon-btn mobile-toggle" id="mobileMenuBtn" type="button" aria-expanded="false" aria-label="菜单">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#features">核心功能</a>
-      <a href="#showcase">界面预览</a>
-      <a href="#downloads">下载安装</a>
-      <a href="#quickstart">快速上手</a>
-      <a href="/mini-token-monitor/blog/">发布博客</a>
-      <a href="/mini-token-monitor/changelog/">更新日志</a>
-      <a href="https://github.com/clawovo/mini-token-monitor" target="_blank" rel="noopener">GitHub 仓库</a>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="container">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span>v0.1.6 · macOS Apple Silicon · 免费开源</span>
-          </div>
-          <h1>菜单栏里的 AI 用量与额度仪表</h1>
-          <p class="hero-lead">
-            追踪 <strong>43 款 AI 编程工具</strong>的实时 Token 用量与成本，监控 <strong>29 家提供商</strong>的额度上限。14 天本机额度历史与耗尽预测，分享卡片一键生成——所有数据只留在你的 Mac 上。
-          </p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary" href="#downloads">下载 macOS 版</a>
-            <a class="btn btn-secondary" href="https://github.com/clawovo/mini-token-monitor/releases/tag/v0.1.6" target="_blank" rel="noopener">GitHub Releases</a>
-            <a class="btn btn-secondary" href="https://github.com/clawovo/mini-token-monitor" target="_blank" rel="noopener">GitHub 源码</a>
-          </div>
-          <div class="hero-meta">
-            <span>MIT License</span>
-            <a href="https://github.com/clawovo/mini-token-monitor/blob/main/README.zh-CN.md" target="_blank" rel="noopener">中文文档</a>
-            <a href="/mini-token-monitor/blog/">v0.1.6 更新了什么 →</a>
-          </div>
-        </div>
-        <div class="hero-stage reveal">
-          <div class="device">
-            <div class="device-bar">
-              <span class="device-dot r"></span>
-              <span class="device-dot y"></span>
-              <span class="device-dot g"></span>
-              <span class="device-url">Mini Token Monitor · v0.1.6</span>
-            </div>
-            <img src="/mini-token-monitor/img/promo-0.1.6.png" alt="Mini Token Monitor v0.1.6 功能总览" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="stats-strip">
-      <div class="container stats-grid reveal">
-        <div class="stat-card"><div class="stat-val">43 款</div><div class="stat-label">AI 编程工具实时追踪</div></div>
-        <div class="stat-card"><div class="stat-val">29 家</div><div class="stat-label">额度提供商上限监控</div></div>
-        <div class="stat-card"><div class="stat-val">14 天</div><div class="stat-label">本机额度历史与耗尽预测</div></div>
-        <div class="stat-card"><div class="stat-val">100%</div><div class="stat-label">数据只存本机 · 不上传</div></div>
-      </div>
-    </section>
-
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>核心功能</h2>
-          <p>从实时用量到额度上限，从会话明细到订阅回本——全部在你自己的机器上完成。</p>
-        </div>
-        <div class="features-grid reveal">
-          <div class="feature-card">
-            <div class="feature-emoji">📊</div>
-            <h3>实时 Token 与成本</h3>
-            <p>每轮对话数秒内刷新，支持按工具、模型、会话或项目分项，附带缓存命中率与 tok/s 速率。</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-emoji">🔋</div>
-            <h3>AI 额度上限监控</h3>
-            <p>Claude、Codex、Cursor、GLM、Kimi、Gemini、StepFun、Vercel 等 29 家提供商的 session / 每日 / 每周 / 账单窗口。</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-emoji">📈</div>
-            <h3>14 天本机额度历史</h3>
-            <p>每个账号每小时采样一次，只保存在本机；额度行带走势图与按近期速率推算的耗尽时间。</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-emoji">🧬</div>
-            <h3>模型行自动合并</h3>
-            <p>同一模型在不同渠道的写法（openrouter/claude-sonnet-4.5-20250929 ≡ claude-sonnet-4.5）合并为一行，计费数据保持完整。</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-emoji">🧠</div>
-            <h3>会话明细与子任务归位</h3>
-            <p>点开任意会话，查看每次提问的 Token 消耗与回复拆分；OpenCode 子任务自动归入父会话。</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-emoji">💎</div>
-            <h3>订阅回本与分享卡片</h3>
-            <p>订阅 tooltip 显示本月 API 等价用量与回本倍数；分享卡片一键生成，品牌、模型墙一应俱全。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="showcase" style="padding-top:0;">
-      <div class="container container-wide">
-        <div class="section-head reveal">
-          <h2>界面预览</h2>
-          <p>v0.1.6 发布概览：新增工具、额度提供商、14 天额度历史与模型品牌识别。</p>
-        </div>
-        <div class="reveal">
-          <div class="device">
-            <div class="device-bar">
-              <span class="device-dot r"></span><span class="device-dot y"></span><span class="device-dot g"></span>
-              <span class="device-url">v0.1.6 · 43 tools · 29 providers</span>
-            </div>
-            <img src="/mini-token-monitor/img/promo-0.1.6.png" alt="Mini Token Monitor v0.1.6 功能总览" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="downloads" style="padding-top:0;">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>下载安装</h2>
-          <p>当前版本 v0.1.6 · macOS Apple Silicon（M 系芯片）。历史版本见 GitHub Releases。</p>
-        </div>
-        <div class="dl-grid reveal">
-          <div class="dl-card">
-            <div class="os">🍎</div>
-            <h3>macOS (Apple Silicon)</h3>
-            <div class="desc">DMG · 约 130 MB · 已签名</div>
-            <a class="dl-btn" href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6-arm64.dmg">下载 DMG</a>
-          </div>
-          <div class="dl-card">
-            <div class="os">🗜️</div>
-            <h3>macOS ZIP</h3>
-            <div class="desc">ZIP · 免安装直接运行</div>
-            <a class="dl-btn" href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6-arm64.zip">下载 ZIP</a>
-          </div>
-          <div class="dl-card">
-            <div class="os">🐙</div>
-            <h3>全部历史版本</h3>
-            <div class="desc">GitHub Releases · 更新日志</div>
-            <a class="dl-btn" href="https://github.com/clawovo/mini-token-monitor/releases" target="_blank" rel="noopener">查看 Releases</a>
-          </div>
-        </div>
-        <p class="dl-note">首次打开如遇 Gatekeeper 提示：右键 App → 打开，或在「系统设置 → 隐私与安全性」中允许。</p>
-      </div>
-    </section>
-
-    <section class="section" id="quickstart" style="padding-top:0;">
-      <div class="container">
-        <div class="quickstart reveal">
-          <div class="section-head" style="margin-bottom:0;text-align:left;max-width:none;">
-            <h2>快速上手</h2>
-            <p>三步开始监控你的 AI 用量。</p>
-          </div>
-          <div class="qs-steps">
-            <div class="qs-step">
-              <div class="qs-num">1</div>
-              <h3>下载并安装</h3>
-              <p>打开 DMG，把 Mini Token Monitor 拖进「应用程序」。</p>
-            </div>
-            <div class="qs-step">
-              <div class="qs-num">2</div>
-              <h3>启动即采集</h3>
-              <p>无需登录服务器：应用直接读取本机的会话日志与账号额度，数秒内出数。</p>
-            </div>
-            <div class="qs-step">
-              <div class="qs-num">3</div>
-              <h3>按需接入额度</h3>
-              <p>设置 → AI 工具额度 里为 Gemini / StepFun / Vercel 等填入 Cookie 或密钥即可。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer-mini">
-    <div class="container">
-      <a href="/mini-token-monitor/">首页</a> · <a href="/mini-token-monitor/blog/">发布博客</a> · <a href="/mini-token-monitor/changelog/">更新日志</a> · <a href="https://github.com/clawovo/mini-token-monitor" target="_blank" rel="noopener">GitHub</a> · <a href="/mini-token-monitor/en/" data-lang-switch="en">Read in English</a>
-    </div>
-  </footer>
-</body>
-</html>
+<header class="top"><div class="container bar">
+ <a class="brand" href="/mini-token-monitor/"><img src="/mini-token-monitor/img/mark.png" width="36" height="36" alt="">Mini Token Monitor</a>
+ <nav id="navigation"><a href="/mini-token-monitor/#showcase">在线体验</a><a href="/mini-token-monitor/#features">核心功能</a><a href="/mini-token-monitor/#downloads">下载安装</a><a href="/mini-token-monitor/changelog/">更新日志</a><a href="/mini-token-monitor/blog/">发布博客</a><a href="/mini-token-monitor/#faq">常见问题</a></nav>
+ <div class="actions">
+ <a href="/mini-token-monitor/en/" hreflang="en" id="lang">EN</a>
+ <button id="theme" aria-label="切换主题">◐</button>
+ <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="菜单">☰</button>
+ </div>
+</div></header>
+<main>
+<section class="hero">
+ <div class="container">
+ <a class="badge" href="/mini-token-monitor/blog/v0.1.6-release/">v0.1.6　新增 14 天额度历史与耗尽预测 ›</a>
+ <h1>菜单栏里的 AI 用量与剩余额度</h1>
+ <p class="lead">查看 Claude Code、Codex、Cursor 等工具用了多少 Token、折合多少费用，以及下次额度重置前还能用多久。</p>
+ <div class="ctas"><a class="primary" href="#downloads">↓　下载 macOS 版</a><a href="#showcase">在线体验</a><a href="https://github.com/clawovo/mini-token-monitor">GitHub ↗</a></div>
+ <small>macOS · Apple Silicon　/　免费开源</small>
+ <div id="showcase">
+   <div class="modes"><div><button data-view="home" aria-pressed="true">主页</button><button data-view="tool" aria-pressed="false">工具</button><button data-view="model" aria-pressed="false">模型</button><button data-view="limits" aria-pressed="false">额度</button><button data-view="project" aria-pressed="false">项目</button><button data-view="session" aria-pressed="false">会话</button><button data-view="trends" aria-pressed="false">趋势</button><button data-view="share" aria-pressed="false">分享</button><button data-view="settings" aria-pressed="false">外观</button></div><button id="reset">↺ 重置</button></div>
+   <div class="stage">
+    <div class="board"><iframe title="用量仪表盘" data-page="dashboard"></iframe></div>
+    <div class="widget"><iframe title="菜单栏小窗" data-page="index"></iframe></div>
+   </div>
+   <p class="hint">真实桌面端界面，使用示例数据。点击小窗的 DAY / MONTH / TOTAL 切换统计周期，点击仪表盘的「趋势」探索图表。</p>
+ </div>
+ </div>
+</section>
+<div class="stats container"><div><b>43</b>AI 编程工具</div><div><b>29</b>额度提供商</div><div><b>14</b>天本机额度历史</div><div><b>5</b>界面语言</div></div>
+<section id="features" class="section"><div class="container"><h2>从总用量查到每一次会话</h2><div class="grid"><button class="feature" data-jump="tool"><strong>哪款工具用得最多？ ↗</strong><span>对比 Claude Code、Codex 和 Cursor 的用量，展开单行查看输入、输出和缓存命中。</span></button><button class="feature" data-jump="model"><strong>同一模型，合并查看 ↗</strong><span>合并带渠道前缀或日期的模型别名，保留原始费用记录。</span></button><button class="feature" data-jump="limits"><strong>额度还能用多久？ ↗</strong><span>查看各账号的剩余额度和重置时间。样本足够时，小窗会估算耗尽时间。</span></button><button class="feature" data-jump="project"><strong>按项目看成本 ↗</strong><span>将同一目录下不同工具的用量汇总到一起，比较各项目的估算费用。</span></button><button class="feature" data-jump="session"><strong>追到单次会话 ↗</strong><span>从会话标题、使用时间和模型定位一次任务。OpenCode 子任务跟随父会话显示。</span></button><button class="feature" data-jump="share"><strong>分享用量快照 ↗</strong><span>选择横版、方形或竖版，切换深浅配色，在桌面端导出分享卡片。</span></button></div></div></section>
+<section id="downloads" class="section"><div class="container"><img src="/mini-token-monitor/img/mark.png" alt="" width="76" height="76">
+<h2>下载 Mini Token Monitor</h2>
+<p>v0.1.6 · macOS · Apple Silicon (arm64)</p>
+<div class="ctas"><a class="primary" href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6-arm64.dmg">下载 DMG</a><a href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6-arm64.zip">下载 ZIP</a><a href="https://github.com/clawovo/mini-token-monitor/releases/tag/v0.1.6">GitHub Releases ↗</a></div>
+<p class="note">此版本未经 Apple 公证。安装前请核对 DMG 校验值。</p>
+<code>SHA-256　c790a8d732d43870b0dba25b812f1f7116ae8a67849a0fd64e0bfd7519354166</code></div></section>
+<section class="section container" id="quickstart"><h2>快速上手</h2>
+<ol><li>打开 DMG，将应用拖入「应用程序」，启动后点击菜单栏的 M。</li><li>在设置中勾选你使用的工具，等待本地日志扫描完成。</li><li>需要查看剩余额度时，在额度设置中按服务商指引连接账号。</li></ol></section>
+<section class="section container" id="faq"><h2>常见问题</h2><details><summary>网页会读取我的使用记录吗？</summary><p>不会。这里运行的是桌面端界面，使用虚构数据。刷新或重置会清除本次演示的设置。</p></details><details><summary>桌面端需要联网吗？</summary><p>本地日志统计和额度历史保存在电脑上。查询在线额度、同步部分工具数据和检查更新时需要联网。</p></details><details><summary>费用是实际账单吗？</summary><p>费用按模型用量和价格估算，可能与订阅价或渠道折扣不同。实际扣费以服务商账单为准。</p></details><details><summary>支持哪些 Mac？</summary><p>v0.1.6 提供 Apple 芯片 Mac 的 arm64 安装包。此版本未经 Apple 公证，请核对下载来源和校验值。</p></details></section>
+</main><footer><div class="container"><a href="/mini-token-monitor/">Mini Token Monitor</a><a href="/mini-token-monitor/blog/">发布博客</a><a href="/mini-token-monitor/changelog/">更新日志</a><a href="https://github.com/clawovo/mini-token-monitor">GitHub ↗</a><a href="https://github.com/clawovo/mini-token-monitor/blob/main/LICENSE">MIT</a></div></footer>
+</body></html>
