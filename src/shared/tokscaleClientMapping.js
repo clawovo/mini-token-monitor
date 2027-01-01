@@ -5,14 +5,19 @@
 // source cannot be counted by a normal scan but silently skipped by an extra
 // directory scan.
 const TOKSCALE_CLIENT_GROUPS = Object.freeze({
-  antigravity: Object.freeze({ aliases: Object.freeze(['antigravity-cli']) }),
-  // OMP delegates to Pi's parser because both products write the same JSONL
-  // format. Keep both ids in normal scans so their distinct default roots are
-  // discovered, but assign an explicit custom root to Pi only; forwarding the
-  // same root to both ids would parse every matching file twice.
-  pi: Object.freeze({
-    aliases: Object.freeze(['omp']),
-    customScanIds: Object.freeze(['pi'])
+  antigravity: Object.freeze({
+    aliases: Object.freeze(['antigravity-cli', 'antigravity-extension']),
+    // CLI and extension parse the same *.db format. Hand each custom root to
+    // one parser so generations without responseId cannot be counted twice.
+    customScanIds: Object.freeze(['antigravity', 'antigravity-cli'])
+  }),
+  // `devin` is an umbrella id only: tokscale splits the product into the CLI
+  // database scanner (devin-cli) and the Desktop ACP-event scanner
+  // (devin-desktop), and rejects a bare `devin` --client value. The scan list
+  // is therefore the aliases themselves, not `devin` plus the aliases.
+  devin: Object.freeze({
+    aliases: Object.freeze(['devin-cli', 'devin-desktop']),
+    scanIds: Object.freeze(['devin-cli', 'devin-desktop'])
   }),
   // Kilo CLI loads one fixed SQLite database and Tokscale rejects extra roots
   // for it. The combined row can still accept custom Kilo Code task roots.
@@ -27,7 +32,7 @@ const TOKSCALE_CLIENT_ALIASES = Object.freeze(Object.fromEntries(
 ));
 
 function tokscaleScanClientIds(client) {
-  return [client, ...(TOKSCALE_CLIENT_GROUPS[client]?.aliases || [])];
+  return TOKSCALE_CLIENT_GROUPS[client]?.scanIds || [client, ...(TOKSCALE_CLIENT_GROUPS[client]?.aliases || [])];
 }
 
 function tokscaleCustomScanClientIds(client) {

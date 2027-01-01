@@ -232,14 +232,25 @@ function normalizeClientName(value) {
   if (raw.includes('claude')) return 'claude';
   if (raw.includes('codex')) return 'codex';
   if (raw.includes('hermes')) return 'hermes';
+  if (raw === 'goose') return 'goose';
   if (raw.includes('gemini')) return 'gemini';
   if (raw.includes('cursor')) return 'cursor';
   if (raw.includes('antigravity')) return 'antigravity';
+  if (raw === 'amp') return 'amp';
+  if (/^augment(?:[\s_-]*code)?$/.test(raw)) return 'augment';
   if (raw.includes('kimi')) return 'kimi';
   if (raw.includes('qwen')) return 'qwen';
   if (raw.includes('grok')) return 'grok';
   if (raw === 'droid') return 'droid';
   if (raw.includes('copilot')) return 'copilot';
+  // Senpi before Oh My Pi and the generic Pi test. Tokscale's id is `senpi`;
+  // "Senpi (OmO Native)" must not fall through to a hyphenated label, and the
+  // Pi word test must not capture a future spelling that contains "pi".
+  if (raw === 'senpi' || /^omo[\s_-]*native$/.test(raw) || /^senpi(?:[\s_-]*\([^)]*\))?$/.test(raw)) return 'senpi';
+  // Oh My Pi before the generic Pi test: its display name contains "Pi" as a
+  // word, so the Pi heuristic would otherwise capture it. Tokscale reports the
+  // id `omp`; these spellings only appear when a caller passes a display name.
+  if (raw === 'omp' || /^oh[\s_-]*my[\s_-]*pi$/.test(raw)) return 'omp';
   if (/\bpi\b/.test(raw)) return 'pi';
   if (raw.includes('zed')) return 'zed';
   if (/^kilo[\s_-]*code$/.test(raw)) return 'kilo';
@@ -257,6 +268,15 @@ function normalizeClientName(value) {
   if (/^unsloth(?:[\s_-]+(?:studio|api))?$/.test(raw)) return 'unsloth';
   if (raw.includes('dsh')) return 'dsh';
   if (raw.includes('penguin')) return 'penguin';
+  if (raw.includes('devin')) return 'devin';
+  if (/^prime[\s_-]*agent$/.test(raw)) return 'prime-agent';
+  if (/^j[\s_-]*code$/.test(raw)) return 'jcode';
+  if (raw === 'fx') return 'fx';
+  if (raw === 'mistral' || /^mistral[\s_-]*vibe$/.test(raw)) return 'mistral';
+  // Tokscale's id for MiniMax Code. The bare vendor name stays a model vendor
+  // and limits provider, so only the product spellings map here.
+  if (raw === 'mcode' || /^minimax[\s_-]*code$/.test(raw)) return 'mcode';
+  if (/^open[\s_-]*code[\s_-]*review$/.test(raw)) return 'opencodereview';
   if (raw.includes('opencode')) return 'opencode';
   if (raw.includes('openclaw') || raw.includes('clawd') || raw.includes('moltbot') || raw.includes('moldbot')) return 'openclaw';
   // Trimmed by index rather than with `-+$`: that pattern is retried at every

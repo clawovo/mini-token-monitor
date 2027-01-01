@@ -880,7 +880,7 @@ test('extractUsageFromTokscale keeps the canonical Command Code client id', () =
   assert.equal(period.clients.commandcode, 19);
 });
 
-test('normalizeClientName folds both Kilo sources together and maps both Oh My Pi ids to pi', () => {
+test('normalizeClientName folds both Kilo sources together and keeps Oh My Pi its own row', () => {
   const period = extractUsageFromTokscale([
     { client: 'kilo', model: 'x', totalTokens: 5 },
     { client: 'kilocode', model: 'x', totalTokens: 13 },
@@ -889,7 +889,9 @@ test('normalizeClientName folds both Kilo sources together and maps both Oh My P
   ]);
 
   assert.equal(period.clients.kilo, 18);
-  assert.equal(period.clients.pi, 18);
+  // Oh My Pi was folded into the pi row until the two products split; both
+  // spellings now key the omp row instead.
+  assert.equal(period.clients.omp, 18);
   assert.ok(!('kilocode' in period.clients));
 });
 

@@ -17,6 +17,7 @@ function readmeTrackedClientIds() {
   const iconToClient = {
     deepseek: 'dsh',
     'hermes-agent': 'hermes',
+    'gemini-cli': 'gemini',
     xai: 'grok',
     'mimo-code': 'micode',
     qoder: 'qodercn'
@@ -40,7 +41,7 @@ test('clientsCsvForSetting uses defaults only for missing settings', () => {
 
 test('default tracked clients include current tokscale-supported tools', () => {
   const clients = DEFAULT_CLIENTS.split(',');
-  for (const client of ['cline', 'droid', 'kimi', 'qwen', 'grok', 'copilot', 'pi', 'zed', 'kilo', 'commandcode', 'zcode', 'kiro', 'codebuddy', 'workbuddy', 'reasonix', 'dsh', 'cherrystudio', 'lmstudio', 'unsloth']) {
+  for (const client of ['cline', 'droid', 'kimi', 'qwen', 'grok', 'copilot', 'pi', 'zed', 'kilo', 'commandcode', 'zcode', 'kiro', 'codebuddy', 'workbuddy', 'reasonix', 'dsh', 'cherrystudio', 'lmstudio', 'unsloth', 'gemini', 'amp', 'omp', 'senpi', 'goose', 'mcode', 'jcode', 'junie', 'opencodereview', 'augment', 'fx', 'prime-agent', 'devin']) {
     assert.ok(clients.includes(client), `${client} should be tracked by default`);
   }
 });

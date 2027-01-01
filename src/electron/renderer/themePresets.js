@@ -69,8 +69,8 @@
   // synthetic "default" fallback is shown last.
   const VENDOR_ORDER = [
     'claude', 'codex', 'opencode', 'hermes', 'openclaw', 'cursor', 'antigravity', 'cline',
-    'droid', 'kimi', 'qwen', 'grok', 'copilot', 'pi', 'zed', 'kilo', 'commandcode', 'micode', 'zcode', 'kiro', 'codebuddy', 'workbuddy', 'proma', 'qodercn', 'reasonix', 'dsh', 'cherrystudio', 'lmstudio', 'unsloth', 'penguin',
-    'openrouter', 'gemini', 'qoder', 'deepseek', 'xai', 'meta', 'mistral', 'moonshot', 'zai', 'zaiteam', 'cohere', 'xiaomi', 'minimax', 'doubao', 'hunyuan', 'ernie', 'longcat', 'stepfun', 'nvidia', 'devin', 'thinkingmachines', 'volcengine', 'ollama', 'trae', 'alibaba', 'thirdparty'
+    'droid', 'kimi', 'qwen', 'grok', 'copilot', 'pi', 'zed', 'kilo', 'commandcode', 'micode', 'zcode', 'kiro', 'codebuddy', 'workbuddy', 'proma', 'qodercn', 'reasonix', 'dsh', 'cherrystudio', 'lmstudio', 'unsloth', 'gemini', 'amp', 'omp', 'senpi', 'goose', 'mcode', 'jcode', 'junie', 'opencodereview', 'augment', 'fx', 'prime-agent', 'devin', 'penguin',
+    'openrouter', 'qoder', 'deepseek', 'xai', 'meta', 'mistral', 'moonshot', 'zai', 'zaiteam', 'cohere', 'xiaomi', 'minimax', 'doubao', 'hunyuan', 'ernie', 'longcat', 'stepfun', 'nvidia', 'thinkingmachines', 'volcengine', 'ollama', 'trae', 'alibaba', 'thirdparty'
   ];
 
   // Display labels for every vendor in the clientColors map. The widget also
@@ -105,9 +105,22 @@
     dsh: 'DeepSeek Harness',
     cherrystudio: 'Cherry Studio',
     lmstudio: 'LM Studio',
-    unsloth: 'Unsloth', penguin: 'Penguin Harness',
+    unsloth: 'Unsloth',
+    gemini: 'Gemini CLI',
+    amp: 'Amp',
+    omp: 'Oh My Pi',
+    senpi: 'OmO Native',
+    goose: 'Goose',
+    mcode: 'MiniMax Code',
+    jcode: 'Jcode',
+    junie: 'Junie',
+    opencodereview: 'OpenCodeReview',
+    augment: 'Augment Code',
+    fx: 'fx',
+    'prime-agent': 'Prime Agent',
+    devin: 'Devin',
+    penguin: 'Penguin Harness',
     openrouter: 'OpenRouter',
-    gemini: 'Gemini',
     qoder: 'Qoder',
     deepseek: 'DeepSeek',
     xai: 'xAI',
@@ -125,7 +138,6 @@
     longcat: 'LongCat',
     stepfun: 'StepFun',
     nvidia: 'NVIDIA',
-    devin: 'Devin',
     thinkingmachines: 'Thinking Machines',
     volcengine: 'Volcengine',
     trae: 'Trae CN',

@@ -18,7 +18,17 @@ const { tokscalePackageNameForPlatform, tokscalePlatformKey } = require('./toksc
 const { createTokscaleCapabilityResolver, filterSupportedClients, parseSupportedClients } = require('./tokscaleCapabilities');
 const { customPricingPath, tokscaleCacheDirs, tokscaleConfigDir, tokscaleHomeDir } = require('./tokscaleConfig');
 const { normalizeCustomScanPaths, tokscaleExtraDirsEnv } = require('./customScanPaths');
-const { TOKSCALE_CLIENT_ALIASES, tokscaleScanClientIds } = require('./tokscaleClientMapping');
+const { TOKSCALE_CLIENT_GROUPS, TOKSCALE_CLIENT_ALIASES, tokscaleScanClientIds } = require('./tokscaleClientMapping');
+const { MCODE_SOURCE_CHECK_ID, mcodeSessionDirs } = require('./providers/mcode/paths');
+const {
+  DEVIN_CLI_SOURCE_CHECK_ID,
+  DEVIN_CLI_SESSIONS_CHECK_ID,
+  DEVIN_DESKTOP_SOURCE_CHECK_ID,
+  devinCliDbDirs,
+  devinDesktopAcpDirs
+} = require('./providers/devin/paths');
+const { senpiWatchSources } = require('./providers/senpi/paths');
+const { primeAgentSessionRoots } = require('./providers/prime-agent/paths');
 const {
   applyPeriodDelta,
   emptyPeriod,
@@ -1622,8 +1632,42 @@ function cherryStudioTranscriptRoots({ homeDir, platform = process.platform, env
   ];
 }
 
-function xdgDataHome(home) {
-  return nonBlankEnvPath('XDG_DATA_HOME', path.join(home, '.local', 'share'));
+function xdgDataHome(home, env = process.env) {
+  return nonBlankEnvPath('XDG_DATA_HOME', path.join(home, '.local', 'share'), env);
+}
+
+// Goose (Block) writes one sessions.db per install. GOOSE_PATH_ROOT wins when
+// absolute (Rust Windows Path::is_absolute requires a prefix too, and Node also
+// accepts root-relative paths such as \\goose, which Goose ignores); otherwise
+// every default candidate stays eligible so DB creation inside a watched parent
+// is discovered. Ported from upstream clientSources.js; the Windows arm falls
+// back to APPDATA/profile defaults instead of a native known-folder lookup.
+function gooseSessionFiles({ homeDir, platform, env, windowsFolders }) {
+  const root = env.GOOSE_PATH_ROOT;
+  const absoluteRoot = typeof root === 'string' && path.isAbsolute(root)
+    && (platform !== 'win32' || path.win32.parse(root).root.length > 1);
+  if (absoluteRoot) return [path.join(root, 'data', 'sessions', 'sessions.db')];
+  const home = tokscaleHomeDir({ env, platform, homeDir });
+  const files = [];
+  if (platform === 'win32') {
+    const roaming = typeof env.APPDATA === 'string' && env.APPDATA.length > 0
+      ? env.APPDATA
+      : (windowsFolders || {}).roaming || path.join(homeDir, 'AppData', 'Roaming');
+    const desktopHome = typeof env.HOME === 'string' && env.HOME.length > 0
+      ? env.HOME
+      : (windowsFolders || {}).profile || homeDir;
+    files.push(
+      path.resolve(roaming, 'Block', 'goose', 'data', 'sessions', 'sessions.db'),
+      path.resolve(desktopHome, 'AppData', 'Roaming', 'Block', 'goose', 'data', 'sessions', 'sessions.db')
+    );
+  }
+  files.push(
+    path.resolve(xdgDataHome(home, env), 'goose', 'sessions', 'sessions.db'),
+    path.join(home, 'Library', 'Application Support', 'goose', 'sessions', 'sessions.db'),
+    path.join(home, 'Library', 'Application Support', 'Block', 'goose', 'sessions', 'sessions.db'),
+    path.join(home, '.local', 'share', 'Block', 'goose', 'sessions', 'sessions.db')
+  );
+  return [...new Set(files)];
 }
 
 // Where tokscale looks for captured `codex exec --json` output. Both defaults
@@ -1768,6 +1812,47 @@ function clientSourceRoots(clientsCsv, options = {}) {
   const tokscaleHome = tokscaleHomeDir({ env, platform, homeDir: home });
   add('cursor', ['tokscale-cursor-cache', path.join(tokscaleHome, '.config', 'tokscale', 'cursor-cache')]);
   add('antigravity', ['tokscale-antigravity-cache', path.join(tokscaleConfigRoot, 'antigravity-cache')]);
+  // Clients ported from upstream's catalog whose parsers the vendored tokscale
+  // binary already ships. Roots mirror upstream clientSources.js: home-relative
+  // literals stay home-relative, XDG-derived roots hang off the tokscale
+  // effective home, and `optional` marks roots whose absence is not a defect.
+  add('gemini', ['gemini-sessions', path.join(nonBlankEnvPath('GEMINI_CLI_HOME', path.join(tokscaleHome, '.gemini'), env), 'tmp')]);
+  add(
+    'amp',
+    ['amp-threads', path.join(xdgHome, 'amp', 'threads')],
+    ['amp-threads', path.join(tokscaleConfigRoot, 'amp-cache', 'threads'), null, true]
+  );
+  add('omp', ['omp-sessions', path.join(home, '.omp', 'agent', 'sessions')]);
+  add('senpi', ...(options.senpiSources || senpiWatchSources({ ...options, homeDir: home, env, platform })).roots);
+  add('goose', ...gooseSessionFiles({ homeDir: home, platform, env, windowsFolders: options.windowsFolders })
+    .map((file) => ['goose-db', path.dirname(file), file]));
+  // MiniMax Code — profile data dirs (providers/mcode/paths.js), plus the
+  // captured headless roots, as upstream. Only the default .minimax/.mavis dirs
+  // are presence signals; extra profile spellings and headless capture are not.
+  add(
+    'mcode',
+    ...mcodeSessionDirs({ env, homeDir: tokscaleHome }).map((dir, index) => [MCODE_SOURCE_CHECK_ID, dir, null, index > 0]),
+    ...tokscaleHeadlessRoots(home).map(({ dir, optional }) => [MCODE_SOURCE_CHECK_ID, path.join(dir, 'mcode'), null, optional])
+  );
+  add('jcode', ['jcode-sessions', path.join(nonBlankEnvPath('JCODE_HOME', path.join(tokscaleHome, '.jcode'), env), 'sessions')]);
+  add('junie', ['junie-sessions', path.join(tokscaleHome, '.junie', 'sessions')]);
+  add('opencodereview', ['opencodereview-sessions', path.join(tokscaleHome, '.opencodereview', 'sessions')]);
+  add('augment', ['augment-sessions', path.join(tokscaleHome, '.augment', 'sessions')]);
+  add('fx', ['fx-sessions', path.join(home, '.fx', 'sessions')]);
+  if (enabled.has('prime-agent')) {
+    const [primeSessions, primeArtifacts] = primeAgentSessionRoots({ homeDir: tokscaleHome, env });
+    add('prime-agent', ['prime-agent-sessions', primeSessions], ['prime-agent-artifacts', primeArtifacts]);
+  }
+  const devinRoots = {
+    cli: devinCliDbDirs({ homeDir: tokscaleHome, platform, env }),
+    desktop: devinDesktopAcpDirs({ homeDir: tokscaleHome, platform, env })
+  };
+  add(
+    'devin',
+    ...devinRoots.cli.map((dir) => [DEVIN_CLI_SOURCE_CHECK_ID, dir, path.join(dir, 'sessions.db')]),
+    ...devinRoots.cli.map((dir) => [DEVIN_CLI_SESSIONS_CHECK_ID, (platform === 'win32' ? path.win32 : path.posix).join(dir, 'sessions')]),
+    ...devinRoots.desktop.map((dir) => [DEVIN_DESKTOP_SOURCE_CHECK_ID, dir])
+  );
   // A whitespace-only KIMI_CODE_HOME counts as unset, matching tokscale: it
   // joins `sessions` onto the raw value, so a blank export would resolve to the
   // root-level /sessions and hide the real one.
@@ -1811,7 +1896,9 @@ function clientSourceRoots(clientsCsv, options = {}) {
   const exporter = copilotExporterWatch(home);
   if (exporter) copilotRoots.push(['copilot-otel-exporter', exporter.dir, exporter.file]);
   add('copilot', ...copilotRoots);
-  add('pi', ['pi-sessions', path.join(home, '.pi', 'agent', 'sessions')], ['omp-sessions', path.join(home, '.omp', 'agent', 'sessions')]);
+  // Oh My Pi was folded into the `pi` row until the two products were split
+  // back apart; tokscale gives `omp` its own id and its own root now.
+  add('pi', ['pi-sessions', path.join(home, '.pi', 'agent', 'sessions')]);
   // Zed: tokscale reads the XdgData root on every platform AND the native macOS
   // (Application Support) / Windows (LOCALAPPDATA) roots (see tokscale scanner.rs
   // cfg(macos)/cfg(windows) blocks) — watch all three so native mac/win users get
@@ -3885,6 +3972,7 @@ module.exports = {
   startCollector,
   tokscaleCommand,
   tokscaleClientFilter,
+  TOKSCALE_CLIENT_GROUPS,
   TOKSCALE_CLIENT_ALIASES,
   watchAttributionRootsForClients,
   watcherOptions,

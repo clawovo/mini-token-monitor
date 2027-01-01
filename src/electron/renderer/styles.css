@@ -3573,6 +3573,17 @@ html.is-windows .settings-panel select option {
 .row-icon-nvidia     { -webkit-mask-image: url(../../../assets/icons/nvidia.svg);        mask-image: url(../../../assets/icons/nvidia.svg); }
 .row-icon-devin      { -webkit-mask-image: url(../../../assets/icons/devin.svg);         mask-image: url(../../../assets/icons/devin.svg); }
 .row-icon-thinkingmachines { -webkit-mask-image: url(../../../assets/icons/thinkingmachines.svg); mask-image: url(../../../assets/icons/thinkingmachines.svg); }
+.row-icon-amp        { -webkit-mask-image: url(../../../assets/icons/amp.svg);           mask-image: url(../../../assets/icons/amp.svg); }
+.row-icon-omp        { -webkit-mask-image: url(../../../assets/icons/omp.svg);           mask-image: url(../../../assets/icons/omp.svg); }
+.row-icon-senpi      { -webkit-mask-image: url(../../../assets/icons/senpi.svg);         mask-image: url(../../../assets/icons/senpi.svg); }
+.row-icon-goose      { -webkit-mask-image: url(../../../assets/icons/goose.svg);         mask-image: url(../../../assets/icons/goose.svg); }
+.row-icon-mcode      { -webkit-mask-image: url(../../../assets/icons/minimax.svg);       mask-image: url(../../../assets/icons/minimax.svg); }
+.row-icon-jcode      { -webkit-mask-image: url(../../../assets/icons/jcode.svg);         mask-image: url(../../../assets/icons/jcode.svg); }
+.row-icon-junie      { -webkit-mask-image: url(../../../assets/icons/junie.svg);         mask-image: url(../../../assets/icons/junie.svg); }
+.row-icon-opencodereview { -webkit-mask-image: url(../../../assets/icons/opencodereview.svg); mask-image: url(../../../assets/icons/opencodereview.svg); }
+.row-icon-augment    { -webkit-mask-image: url(../../../assets/icons/augment.svg);       mask-image: url(../../../assets/icons/augment.svg); }
+.row-icon-fx         { -webkit-mask-image: url(../../../assets/icons/fx.svg);            mask-image: url(../../../assets/icons/fx.svg); }
+.row-icon-prime-agent { -webkit-mask-image: url(../../../assets/icons/prime-agent.svg);  mask-image: url(../../../assets/icons/prime-agent.svg); }
 .row-icon-xiaomi,
 .row-icon-mimo       { -webkit-mask-image: url(../../../assets/icons/xiaomi.svg);        mask-image: url(../../../assets/icons/xiaomi.svg); }
 .row-icon-minimax    { -webkit-mask-image: url(../../../assets/icons/minimax.svg);       mask-image: url(../../../assets/icons/minimax.svg); }

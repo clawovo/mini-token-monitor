@@ -5,8 +5,17 @@
 const { REASONIX_CLIENT } = require('./providers/reasonix/paths');
 
 const TOKSCALE_CLIENT_ALIASES = new Map([
-  ['omp', 'pi'],
-  ['kilocode', 'kilo']
+  ['kilocode', 'kilo'],
+  // Tokscale has no bare `devin` id: the CLI and desktop scanners are
+  // `devin-cli` / `devin-desktop`, and both fold onto the brand row.
+  ['devin-cli', 'devin'],
+  ['devin-desktop', 'devin'],
+  // Tokscale names the Mistral CLI `vibe`; the catalog row is the brand. The
+  // fold stays even while Mistral is not a catalog client, so a device that
+  // does report vibe usage still renders under a readable name.
+  ['vibe', 'mistral'],
+  // Newer antigravity scanner naming folds onto the same umbrella row.
+  ['antigravity-extension', 'antigravity']
 ]);
 
 // Canonical Mini Token Monitor identity for client ids emitted by Tokscale. Keep

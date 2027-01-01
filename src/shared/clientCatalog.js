@@ -73,6 +73,24 @@
     // a database the tool owns (web.db), so an upstream schema change can break it
     // without notice. tokscale does not parse it, so it is read by
     // providers/penguin/usage.js and excluded from the scan's client list.
+    // Clients whose tokscale parsers the vendored binary already ships, ported
+    // from upstream's catalog. None are locallyParsed: tokscale scans them.
+    { id: 'gemini', label: 'Gemini CLI' },
+    { id: 'amp', label: 'Amp' },
+    { id: 'omp', label: 'Oh My Pi' },
+    { id: 'senpi', label: 'OmO Native' },
+    { id: 'goose', label: 'Goose' },
+    // Mistral Vibe is deliberately absent: the vendored tokscale binary rejects
+    // a `vibe` --client value (it has no vibe/mistral id yet), so a scan for it
+    // would exit 2. Re-add once the vendored binary gains the vibe parser.
+    { id: 'mcode', label: 'MiniMax Code' },
+    { id: 'jcode', label: 'Jcode' },
+    { id: 'junie', label: 'Junie' },
+    { id: 'opencodereview', label: 'OpenCodeReview' },
+    { id: 'augment', label: 'Augment Code' },
+    { id: 'fx', label: 'fx' },
+    { id: 'prime-agent', label: 'Prime Agent' },
+    { id: 'devin', label: 'Devin' },
     { id: 'penguin', label: 'Penguin Harness', defaultTracked: false, locallyParsed: true }
   ].map((client) => Object.freeze({
     defaultTracked: true,
@@ -97,7 +115,9 @@
   // Keep it minimal anyway. This is a label lookup, so an id belongs here only
   // when a row that can actually appear would otherwise render as the bare id —
   // not as a cheap way to register a client.
-  const NON_CATALOG_CLIENT_LABELS = Object.freeze({ gemini: 'Gemini' });
+  // `gemini` became a catalog client (Gemini CLI) with the upstream port, so
+  // the map below deliberately stays empty unless another stray row id shows up.
+  const NON_CATALOG_CLIENT_LABELS = Object.freeze({});
 
   const CLIENT_IDS = Object.freeze(CLIENT_CATALOG.map((client) => client.id));
   const DEFAULT_CLIENT_IDS = Object.freeze(

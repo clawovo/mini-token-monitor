@@ -364,11 +364,12 @@
 
   const clientColors = {
     claude: '#cc7c5e', codex: '#49a3b0', opencode: '#000000', hermes: '#d4af37', openclaw: '#ff4d4d', cursor: '#000000', antigravity: '#4285f4', cline: '#323B43',
-    droid: '#000000', kimi: '#16191e', qwen: '#615ced', grok: '#000000', copilot: '#000000', pi: '#000', zed: '#4173e7', kilo: '#F8F676', commandcode: '#8C4EDD', micode: '#000000', zcode: '#000000', kiro: '#9046FF', codebuddy: '#6C4DFF', workbuddy: '#0DC8A5', proma: '#000000', qodercn: '#2ADB5C', reasonix: '#4d6bfe', dsh: '#4d6bfe', cherrystudio: '#EA5E5D', lmstudio: '#6C5CE7', unsloth: '#40B85A', penguin: '#0B7285',
-    openrouter: '#6566F1', gemini: '#4285f4', qoder: '#2ADB5C', deepseek: '#4d6bfe', xai: '#000000', meta: '#1d65c1', mistral: '#fa520f', moonshot: '#16191e', zai: '#000000', zaiteam: '#000000', cohere: '#39594d', xiaomi: '#ff6700', minimax: '#f23f5d', doubao: '#1E37FC', hunyuan: '#0053E0', volcengine: '#006EFF', trae: '#32F08C', ollama: '#888888', alibaba: '#615CED', thirdparty: '#8090A6',
+    droid: '#000000', kimi: '#16191e', qwen: '#615ced', grok: '#000000', copilot: '#000000', pi: '#000', zed: '#4173e7', kilo: '#F8F676', commandcode: '#8C4EDD', micode: '#000000', zcode: '#000000', kiro: '#9046FF', codebuddy: '#6C4DFF', workbuddy: '#0DC8A5', proma: '#000000', qodercn: '#2ADB5C', reasonix: '#4d6bfe', dsh: '#4d6bfe', cherrystudio: '#EA5E5D', lmstudio: '#6C5CE7', unsloth: '#40B85A',
+    gemini: '#4285f4', amp: '#F34E3F', omp: '#ED4ABF', senpi: '#00D4FF', goose: '#FFFFFF', mcode: '#f23f5d', jcode: '#000000', junie: '#47E054', opencodereview: '#2BDE5E', augment: '#1AA049', fx: '#000000', 'prime-agent': '#000000', devin: '#000000', penguin: '#0B7285',
+    openrouter: '#6566F1', qoder: '#2ADB5C', deepseek: '#4d6bfe', xai: '#000000', meta: '#1d65c1', mistral: '#fa520f', moonshot: '#16191e', zai: '#000000', zaiteam: '#000000', cohere: '#39594d', xiaomi: '#ff6700', minimax: '#f23f5d', doubao: '#1E37FC', hunyuan: '#0053E0', volcengine: '#006EFF', trae: '#32F08C', ollama: '#888888', alibaba: '#615CED', thirdparty: '#8090A6',
     // Model-vendor colors ported from upstream vendorPresentation.js: vendors
     // tokscale can now report but that have no tracked-client row of their own.
-    ernie: '#167ADF', longcat: '#29E154', stepfun: '#000000', nvidia: '#74B71B', devin: '#000000', thinkingmachines: '#000000',
+    ernie: '#167ADF', longcat: '#29E154', stepfun: '#000000', nvidia: '#74B71B', thinkingmachines: '#000000',
     default: '#6ab4f0'
   };
   // Kept distinct from every named provider color above — sharing a hex with a real

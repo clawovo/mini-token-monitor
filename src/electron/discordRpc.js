@@ -8,15 +8,14 @@ const CLIENT_ID = '1507034330436862062';
 const GITHUB_URL = 'https://github.com/clawovo/mini-token-monitor';
 const KNOWN_CLIENT_ASSETS = new Set([
   'claude', 'codex', 'opencode', 'hermes', 'openclaw', 'cursor', 'antigravity', 'cline',
-  'droid', 'kimi', 'qwen', 'grok', 'copilot', 'pi', 'zed', 'kilo', 'commandcode', 'micode', 'zcode', 'kiro', 'codebuddy', 'workbuddy', 'proma', 'qodercn', 'reasonix', 'dsh', 'cherrystudio', 'lmstudio', 'unsloth', 'penguin',
-  'gemini'
+  'droid', 'kimi', 'qwen', 'grok', 'copilot', 'pi', 'zed', 'kilo', 'commandcode', 'micode', 'zcode', 'kiro', 'codebuddy', 'workbuddy', 'proma', 'qodercn', 'reasonix', 'dsh', 'cherrystudio', 'lmstudio', 'unsloth', 'gemini', 'amp', 'omp', 'senpi', 'goose', 'mcode', 'jcode', 'junie', 'opencodereview', 'augment', 'fx', 'prime-agent', 'devin', 'penguin'
 ]);
 const CLIENT_LABELS = {
   claude: 'Claude', codex: 'Codex', opencode: 'OpenCode', hermes: 'Hermes Agent',
   openclaw: 'OpenClaw', cursor: 'Cursor', antigravity: 'Antigravity', cline: 'Cline',
   droid: 'Factory Droid', kimi: 'Kimi', qwen: 'Qwen', grok: 'Grok Build', copilot: 'GitHub Copilot',
-  pi: 'Pi', zed: 'Zed', kilo: 'Kilo', commandcode: 'Command Code', micode: 'MiMo Code', zcode: 'ZCode', kiro: 'Kiro', codebuddy: 'CodeBuddy', workbuddy: 'WorkBuddy', proma: 'Proma', qodercn: 'Qoder CN', reasonix: 'Reasonix', dsh: 'DeepSeek Harness', cherrystudio: 'Cherry Studio', lmstudio: 'LM Studio', unsloth: 'Unsloth', penguin: 'Penguin Harness',
-  gemini: 'Gemini'
+  pi: 'Pi', zed: 'Zed', kilo: 'Kilo', commandcode: 'Command Code', micode: 'MiMo Code', zcode: 'ZCode', kiro: 'Kiro', codebuddy: 'CodeBuddy', workbuddy: 'WorkBuddy', proma: 'Proma', qodercn: 'Qoder CN', reasonix: 'Reasonix', dsh: 'DeepSeek Harness', cherrystudio: 'Cherry Studio', lmstudio: 'LM Studio', unsloth: 'Unsloth',
+  gemini: 'Gemini CLI', amp: 'Amp', omp: 'Oh My Pi', senpi: 'OmO Native', goose: 'Goose', mcode: 'MiniMax Code', jcode: 'Jcode', junie: 'Junie', opencodereview: 'OpenCodeReview', augment: 'Augment Code', fx: 'fx', 'prime-agent': 'Prime Agent', devin: 'Devin', penguin: 'Penguin Harness'
 };
 const UPDATE_MIN_INTERVAL_MS = 15000;
 const RECONNECT_DELAY_MS = 30000;
