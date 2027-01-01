@@ -444,6 +444,64 @@ test('session breakdown marks only periods affected by bounded sync detail', () 
   assert.equal(sessionBreakdownIncomplete({}, 'month'), false);
 });
 
+test('opencode subagent rows fold next to their parent and carry the label', () => {
+  const rows = sessionRowsForPeriod({
+    sessions: {
+      'opencode:main-session': {
+        client: 'opencode',
+        sessionId: 'main-session',
+        totalTokens: 900000,
+        models: { 'claude-sonnet-4': 900000 },
+        lastUsedAt: localIso(2026, 5, 30, 11, 0)
+      },
+      'opencode:sub-session': {
+        client: 'opencode',
+        sessionId: 'sub-session',
+        parentSessionId: 'main-session',
+        totalTokens: 45000,
+        models: { 'claude-sonnet-4': 45000 },
+        lastUsedAt: localIso(2026, 5, 30, 11, 20)
+      },
+      'opencode:orphan-session': {
+        client: 'opencode',
+        sessionId: 'orphan-session',
+        parentSessionId: 'gone-session',
+        totalTokens: 12000,
+        models: { 'claude-sonnet-4': 12000 },
+        lastUsedAt: localIso(2026, 5, 30, 10, 0)
+      },
+      'opencode:self-session': {
+        client: 'opencode',
+        sessionId: 'self-session',
+        parentSessionId: 'self-session',
+        totalTokens: 3000,
+        models: { 'claude-sonnet-4': 3000 },
+        lastUsedAt: localIso(2026, 5, 30, 9, 0)
+      }
+    }
+  }, { subagentLabel: 'Subagent' });
+  const keys = rows.map((row) => row.key);
+  const main = rows.find((row) => row.key === 'session:opencode:main-session');
+  const sub = rows.find((row) => row.key === 'session:opencode:sub-session');
+  const orphan = rows.find((row) => row.key === 'session:opencode:orphan-session');
+  const self = rows.find((row) => row.key === 'session:opencode:self-session');
+  assert.ok(main && sub && orphan && self);
+  assert.equal(main.subagent, undefined);
+  assert.equal(sub.subagent, true);
+  assert.equal(sub.parentKey, 'session:opencode:main-session');
+  assert.match(sub.subtitle, / · Subagent$/);
+  // The subagent sits directly after its parent regardless of its own recency.
+  assert.equal(keys.indexOf('session:opencode:main-session') + 1, keys.indexOf('session:opencode:sub-session'));
+  // A parent that is not in the period keeps its sorted position, untagged
+  // parent links never fold, and a self-parent is not a subagent.
+  assert.ok(keys.indexOf('session:opencode:orphan') < keys.indexOf('session:opencode:sub-session'));
+  assert.equal(orphan.parentKey, 'session:opencode:gone-session');
+  assert.equal(self.subagent, undefined);
+  // The review grouping still works on the folded list.
+  const grouped = groupBackgroundReviewRows(rows, { label: 'Reviews' });
+  assert.equal(grouped.some((row) => row.reviewGroup === true), false);
+});
+
 test('session layout keeps page chrome consistent and scrolls long labels on one line', () => {
   const styles = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'electron', 'renderer', 'styles.css'), 'utf8');
   const renderer = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'electron', 'renderer', 'app.js'), 'utf8');

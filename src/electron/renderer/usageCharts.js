@@ -366,6 +366,9 @@
     claude: '#cc7c5e', codex: '#49a3b0', opencode: '#000000', hermes: '#d4af37', openclaw: '#ff4d4d', cursor: '#000000', antigravity: '#4285f4', cline: '#323B43',
     droid: '#000000', kimi: '#16191e', qwen: '#615ced', grok: '#000000', copilot: '#000000', pi: '#000', zed: '#4173e7', kilo: '#F8F676', commandcode: '#8C4EDD', micode: '#000000', zcode: '#000000', kiro: '#9046FF', codebuddy: '#6C4DFF', workbuddy: '#0DC8A5', proma: '#000000', qodercn: '#2ADB5C', reasonix: '#4d6bfe', dsh: '#4d6bfe', cherrystudio: '#EA5E5D', lmstudio: '#6C5CE7', unsloth: '#40B85A', penguin: '#0B7285',
     openrouter: '#6566F1', gemini: '#4285f4', qoder: '#2ADB5C', deepseek: '#4d6bfe', xai: '#000000', meta: '#1d65c1', mistral: '#fa520f', moonshot: '#16191e', zai: '#000000', zaiteam: '#000000', cohere: '#39594d', xiaomi: '#ff6700', minimax: '#f23f5d', doubao: '#1E37FC', hunyuan: '#0053E0', volcengine: '#006EFF', trae: '#32F08C', ollama: '#888888', alibaba: '#615CED', thirdparty: '#8090A6',
+    // Model-vendor colors ported from upstream vendorPresentation.js: vendors
+    // tokscale can now report but that have no tracked-client row of their own.
+    ernie: '#167ADF', longcat: '#29E154', stepfun: '#000000', nvidia: '#74B71B', devin: '#000000', thinkingmachines: '#000000',
     default: '#6ab4f0'
   };
   // Kept distinct from every named provider color above — sharing a hex with a real
@@ -373,24 +376,40 @@
   // unrelated unrecognized model look like it belongs to that vendor.
   const fallbackModelColors = ['#6ab4f0', '#5fbf8a', '#a57df0', '#d97bc4', '#f0d66a', '#f06a7b'];
 
+  // Kept in sync with upstream Javis603/token-monitor vendorPresentation.js:
+  // new-vendor branches slot into the same relative order so ids and colors
+  // stay aligned with the upstream color table.
   function modelVendorFor(model) {
     const name = String(model || '').toLowerCase();
     if (/^(cursor-)?auto$/.test(name)) return 'cursor';
+    if (/(?:^\s*|[/])ernie(?:[-_.:\s][^/]*)?$/.test(name)) return 'ernie';
     if (/claude|anthropic|sonnet|opus|haiku/.test(name)) return 'claude';
     if (/gpt|openai|codex|^o[134](?:-|$)|o[134]-(mini|pro|preview)|chatgpt/.test(name)) return 'codex';
     if (/gemini|gemma|google/.test(name)) return 'gemini';
     if (/grok|xai/.test(name)) return 'xai';
     if (/deepseek/.test(name)) return 'deepseek';
-    if (/llama|meta|muse-spark(?:-|$)/.test(name)) return 'meta';
+    if (/nemotron|nvidia/.test(name)) return 'nvidia';
+    if (/llama|meta|(?:^|[^a-z0-9])muse-(?:spark|wonder|glimmer|image|voice)(?:-|$)/.test(name)) return 'meta';
     if (/mistral|mixtral|codestral/.test(name)) return 'mistral';
-    if (/qwen|qwq|qvq/.test(name)) return 'qwen';
-    if (/kimi|moonshot|k2d6-agent|k3-agent/.test(name)) return 'kimi';
+    if (/qwen|qwq|qvq|qmodel/.test(name)) return 'qwen';
+    // Kimi's coding-plan catalog also serves bare k2/k3 ids with no `kimi`
+    // prefix (`k3`, `k3-256k`). The delimited-token alternative mirrors
+    // Tokscale's provider identity; the `-agent` ids stay explicit because
+    // their suffix is alphanumeric.
+    if (/kimi|moonshot|k2d6-agent|k3-agent|(?:^|[^a-z0-9])k[23](?:[^a-z0-9]|$)/.test(name)) return 'kimi';
     if (/chatglm|\bglm-|\bzai\b|z\.ai|zhipu/.test(name)) return 'zai';
     if (/cohere|command-r/.test(name)) return 'cohere';
     if (/mimo|xiaomi/.test(name)) return 'xiaomi';
     if (/minimax|\babab/.test(name)) return 'minimax';
     if (/doubao|\bseed(?:-|$)/.test(name)) return 'doubao';
+    if (/longcat/.test(name)) return 'longcat';
+    if (/stepfun|step-/.test(name)) return 'stepfun';
     if (/hy\d|hunyuan/.test(name)) return 'hunyuan';
+    if (/^swe[-_]|devin|cognition/.test(name)) return 'devin';
+    // Inkling (Thinking Machines Lab): bare ids like inkling-2-small, plus the
+    // OpenRouter vendor prefix. thinking[ -]?machines cannot catch -thinking
+    // model suffixes — it requires "machines" to follow.
+    if (/inkling|thinking[ -]?machines/.test(name)) return 'thinkingmachines';
     if (/^big-pickle$/.test(name)) return 'opencode'; // OpenCode Zen stealth model — no vendor hint in the name
     return null;
   }

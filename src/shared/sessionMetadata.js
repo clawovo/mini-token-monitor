@@ -331,6 +331,7 @@ function applySessionMetadata(periods, home, deps = {}) {
       if (meta.projectLabel) session.projectLabel = meta.projectLabel;
       if (meta.title) session.title = meta.title;
       if (meta.sessionKind) session.sessionKind = meta.sessionKind;
+      if (meta.parentSessionId) session.parentSessionId = meta.parentSessionId;
     }
   }
 }

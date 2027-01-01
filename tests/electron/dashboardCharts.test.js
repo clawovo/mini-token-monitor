@@ -62,6 +62,33 @@ test('modelVendorFor maps families and modelColor falls back deterministically',
   assert.equal(modelVendorFor('hy3'), 'hunyuan');
   assert.equal(modelVendorFor('hy4-preview'), 'hunyuan');
   assert.equal(modelVendorFor('hunyuan-t1'), 'hunyuan');
+  // New-vendor recognition ported from upstream vendorPresentation.js
+  assert.equal(modelVendorFor('ernie-4.5-turbo'), 'ernie');
+  assert.equal(modelVendorFor('ernie-speed-pro'), 'ernie');
+  assert.equal(modelVendorFor('baidu/ernie-5.0'), 'ernie');
+  assert.equal(modelVendorFor('nemotron-4'), 'nvidia');
+  assert.equal(modelVendorFor('nvidia/nemotron-3'), 'nvidia');
+  assert.equal(modelVendorFor('longcat-flash'), 'longcat');
+  assert.equal(modelVendorFor('step-3'), 'stepfun');
+  assert.equal(modelVendorFor('stepfun/step-2-16k'), 'stepfun');
+  assert.equal(modelVendorFor('qmodel-1'), 'qwen');
+  assert.equal(modelVendorFor('k3'), 'kimi');
+  assert.equal(modelVendorFor('k3-256k'), 'kimi');
+  assert.equal(modelVendorFor('k2'), 'kimi');
+  assert.equal(modelVendorFor('swe-1'), 'devin');
+  assert.equal(modelVendorFor('devin-2'), 'devin');
+  assert.equal(modelVendorFor('cognition/devin'), 'devin');
+  assert.equal(modelVendorFor('inkling-2-small'), 'thinkingmachines');
+  assert.equal(modelVendorFor('openrouter/thinking-machines/inkling'), 'thinkingmachines');
+  assert.equal(modelVendorFor('muse-wonder-1'), 'meta');
+  assert.equal(modelVendorFor('muse-glimmer-1'), 'meta');
+  assert.equal(modelVendorFor('muse-image-1'), 'meta');
+  assert.equal(modelVendorFor('muse-voice-1'), 'meta');
+  assert.equal(modelColor('ernie-4.5'), clientColors.ernie);
+  assert.equal(modelColor('longcat-flash'), clientColors.longcat);
+  assert.equal(modelColor('step-3'), clientColors.stepfun);
+  assert.equal(modelColor('nemotron-4'), clientColors.nvidia);
+  assert.equal(modelColor('inkling-2'), clientColors.thinkingmachines);
   assert.equal(modelColor('claude-opus'), clientColors.claude);
   assert.equal(modelColor('hy3'), clientColors.hunyuan);
   assert.equal(modelColor('totally-unknown'), modelColor('totally-unknown')); // stable

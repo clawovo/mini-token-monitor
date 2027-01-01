@@ -70,7 +70,7 @@
   const VENDOR_ORDER = [
     'claude', 'codex', 'opencode', 'hermes', 'openclaw', 'cursor', 'antigravity', 'cline',
     'droid', 'kimi', 'qwen', 'grok', 'copilot', 'pi', 'zed', 'kilo', 'commandcode', 'micode', 'zcode', 'kiro', 'codebuddy', 'workbuddy', 'proma', 'qodercn', 'reasonix', 'dsh', 'cherrystudio', 'lmstudio', 'unsloth', 'penguin',
-    'openrouter', 'gemini', 'qoder', 'deepseek', 'xai', 'meta', 'mistral', 'moonshot', 'zai', 'zaiteam', 'cohere', 'xiaomi', 'minimax', 'doubao', 'hunyuan', 'volcengine', 'ollama', 'trae', 'alibaba', 'thirdparty'
+    'openrouter', 'gemini', 'qoder', 'deepseek', 'xai', 'meta', 'mistral', 'moonshot', 'zai', 'zaiteam', 'cohere', 'xiaomi', 'minimax', 'doubao', 'hunyuan', 'ernie', 'longcat', 'stepfun', 'nvidia', 'devin', 'thinkingmachines', 'volcengine', 'ollama', 'trae', 'alibaba', 'thirdparty'
   ];
 
   // Display labels for every vendor in the clientColors map. The widget also
@@ -121,6 +121,12 @@
     minimax: 'MiniMax',
     doubao: 'Doubao',
     hunyuan: 'Hunyuan',
+    ernie: 'ERNIE',
+    longcat: 'LongCat',
+    stepfun: 'StepFun',
+    nvidia: 'NVIDIA',
+    devin: 'Devin',
+    thinkingmachines: 'Thinking Machines',
     volcengine: 'Volcengine',
     trae: 'Trae CN',
     ollama: 'Ollama',

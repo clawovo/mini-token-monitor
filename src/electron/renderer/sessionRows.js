@@ -211,11 +211,18 @@
           sessionActivityLabel(session, now),
           messageLabel(session)
         ].filter(Boolean);
+        // OpenCode reports an optional parent_id: a subagent run points at the
+        // session that spawned it. Tag the row and keep it right after its
+        // parent instead of the token-sorted position a bare run would get.
+        const parentSessionId = textValue(session?.parentSessionId);
+        const subagent = Boolean(parentSessionId) && parentSessionId !== sessionId;
+        const subagentLabel = textValue(options.subagentLabel) || 'Subagent';
+        const baseSubtitle = (sessionTitle ? titleParts : activityParts).join(' · ');
         return {
           key: `session:${key}`,
           kind: 'session',
           name: sessionTitle || titleParts.join(' · '),
-          subtitle: (sessionTitle ? titleParts : activityParts).join(' · '),
+          subtitle: subagent ? `${baseSubtitle} · ${subagentLabel}` : baseSubtitle,
           activity: sessionTitle ? activityParts.join(' · ') : undefined,
           detail: sessionIdLabel(sessionId),
           value,
@@ -223,6 +230,8 @@
           color: colors[client] || (modelLabel && colorForModel ? colorForModel(modelLabel) : stable(key, palette)),
           stale: false,
           archived: archived || undefined,
+          subagent: subagent || undefined,
+          parentKey: subagent ? `session:${client}:${parentSessionId}` : undefined,
           client,
           backgroundReview: isBackgroundReviewSession(session) || undefined,
           sortTime: sessionTimestampValue(session),
@@ -234,7 +243,42 @@
       const row = nativeSessionRow(session, key, options, now);
       if (row) rows.push(row);
     }
-    return rows.sort((a, b) => b.sortTime - a.sortTime || b.value - a.value || b.cost - a.cost || a.name.localeCompare(b.name));
+    const sorted = rows.sort((a, b) => b.sortTime - a.sortTime || b.value - a.value || b.cost - a.cost || a.name.localeCompare(b.name));
+    return foldSubagentRows(sorted);
+  }
+
+  // Reorder the sorted list so a subagent row sits directly after the session
+  // that spawned it, wherever the child's own recency would otherwise place it.
+  // A child waits for its parent's slot when the parent sorts later; orphaned
+  // children (parent not in the same period) keep their sorted position, and
+  // so does everything else relative to itself.
+  function foldSubagentRows(rows) {
+    const byKey = new Map(rows.map((row) => [row.key, row]));
+    const emitted = new Set();
+    const output = [];
+    for (const row of rows) {
+      if (emitted.has(row)) continue;
+      if (row.subagent === true) {
+        const parent = byKey.get(row.parentKey);
+        if (parent && !emitted.has(parent)) continue;
+      }
+      emitted.add(row);
+      output.push(row);
+      for (const child of rows) {
+        if (child.subagent !== true || emitted.has(child)) continue;
+        if (byKey.get(child.parentKey) === row) {
+          emitted.add(child);
+          output.push(child);
+        }
+      }
+    }
+    for (const row of rows) {
+      if (!emitted.has(row)) {
+        emitted.add(row);
+        output.push(row);
+      }
+    }
+    return output;
   }
 
   function groupBackgroundReviewRows(rows, options = {}) {

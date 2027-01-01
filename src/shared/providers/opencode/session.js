@@ -66,6 +66,7 @@ function readSessionMeta(sessionIds, deps = {}) {
       const columns = tableColumns(db, sessionTable);
       if (columns.size === 0) continue;
       const directory = columns.has('directory') ? "COALESCE(directory,'')" : "''";
+      const parentId = columns.has('parent_id') ? "COALESCE(parent_id,'')" : "''";
       const messageColumns = tableColumns(db, v2 ? 'session_message' : 'message');
       const lastMessageBySession = new Map();
       if (messageColumns.has('session_id') && (messageColumns.has('data') || messageColumns.has('time_created'))) {
@@ -82,7 +83,7 @@ function readSessionMeta(sessionIds, deps = {}) {
           lastMessageBySession.set(String(row.sessionId), row.lastMessageMs);
         }
       }
-      const sql = `SELECT id, COALESCE(title,'') AS title, ${directory} AS directory, time_created AS created
+      const sql = `SELECT id, COALESCE(title,'') AS title, ${directory} AS directory, time_created AS created, ${parentId} AS parentId
                    FROM ${sessionTable} WHERE id IN (${placeholders})`;
       for (const r of db.prepare(sql).all(...ids)) {
         const id = String(r.id);
@@ -94,6 +95,12 @@ function readSessionMeta(sessionIds, deps = {}) {
         const lastUsedAt = isoFromMs(lastMessageBySession.get(id)) || startedAt;
         const meta = { startedAt, lastUsedAt, title: String(r.title || '') };
         if (r.directory) meta.projectPath = String(r.directory);
+        // Optional parent_id (session_v2 and legacy session): a subagent run
+        // points at the session that spawned it. Kept only when it is a real,
+        // non-self link so a malformed column value cannot fold a session
+        // into itself.
+        const parentSessionId = String(r.parentId || '').trim();
+        if (parentSessionId && parentSessionId !== id) meta.parentSessionId = parentSessionId;
         out.set(id, meta);
       }
     } catch (_) { /* skip unreadable db */ } finally {
@@ -126,8 +133,16 @@ function resolveSessionMetadata(sessionIds, context) {
     const lastUsedAt = meta.lastUsedAt || startedAt;
     const identity = resolveProjects ? projectIdentity(meta.projectPath) : {};
     const title = String(meta.title || '').trim();
-    if (startedAt || lastUsedAt || identity.projectId || title) {
-      result.set(sessionId, { startedAt, lastUsedAt, ...identity, title });
+    const rawParentId = String(meta.parentSessionId || '').trim();
+    const parentSessionId = rawParentId && rawParentId !== sessionId ? rawParentId : '';
+    if (startedAt || lastUsedAt || identity.projectId || title || parentSessionId) {
+      result.set(sessionId, {
+        startedAt,
+        lastUsedAt,
+        ...identity,
+        title,
+        ...(parentSessionId ? { parentSessionId } : {})
+      });
     }
   }
   return result;

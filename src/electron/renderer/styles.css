@@ -3567,6 +3567,12 @@ html.is-windows .settings-panel select option {
 .row-icon-zai        { -webkit-mask-image: url(../../../assets/icons/zai.svg);           mask-image: url(../../../assets/icons/zai.svg); }
 .row-icon-zaiteam    { -webkit-mask-image: url(../../../assets/icons/zai.svg);           mask-image: url(../../../assets/icons/zai.svg); }
 .row-icon-cohere     { -webkit-mask-image: url(../../../assets/icons/cohere.svg);        mask-image: url(../../../assets/icons/cohere.svg); }
+.row-icon-ernie      { -webkit-mask-image: url(../../../assets/icons/ernie.svg);         mask-image: url(../../../assets/icons/ernie.svg); }
+.row-icon-longcat    { -webkit-mask-image: url(../../../assets/icons/longcat.svg);       mask-image: url(../../../assets/icons/longcat.svg); }
+.row-icon-stepfun    { -webkit-mask-image: url(../../../assets/icons/stepfun.svg);       mask-image: url(../../../assets/icons/stepfun.svg); }
+.row-icon-nvidia     { -webkit-mask-image: url(../../../assets/icons/nvidia.svg);        mask-image: url(../../../assets/icons/nvidia.svg); }
+.row-icon-devin      { -webkit-mask-image: url(../../../assets/icons/devin.svg);         mask-image: url(../../../assets/icons/devin.svg); }
+.row-icon-thinkingmachines { -webkit-mask-image: url(../../../assets/icons/thinkingmachines.svg); mask-image: url(../../../assets/icons/thinkingmachines.svg); }
 .row-icon-xiaomi,
 .row-icon-mimo       { -webkit-mask-image: url(../../../assets/icons/xiaomi.svg);        mask-image: url(../../../assets/icons/xiaomi.svg); }
 .row-icon-minimax    { -webkit-mask-image: url(../../../assets/icons/minimax.svg);       mask-image: url(../../../assets/icons/minimax.svg); }
