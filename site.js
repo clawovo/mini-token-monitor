@@ -18,7 +18,8 @@
         frame.onload=()=>{
           if(frame===widget)frame.contentWindow.demoView?.(current);
         };
-        frame.src='/mini-token-monitor/demo/src/electron/renderer/'+frame.dataset.page+'.html?lang='+root.lang.slice(0,2)+'&theme='+theme;
+        const target='/mini-token-monitor/demo/src/electron/renderer/'+frame.dataset.page+'.html?lang='+root.lang.slice(0,2)+'&theme='+theme;
+        if(frame.getAttribute('src')!==target)frame.src=target;
       });
     }
     $('theme').onclick=()=>{
@@ -33,8 +34,7 @@
     menu.onclick=()=>toggle(!nav.classList.contains('open'));
     nav.onclick=()=>toggle(false);
     document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
-    if(!widget)return;
-    $('reset').onclick=()=>{select('home');load()};
+    if(widget)$('reset').onclick=()=>{select('home');load()};
     window.addEventListener('message',e=>{
       if(e.source!==widget.contentWindow||e.origin!==location.origin)return;
       if(e.data.dashboard){
@@ -51,10 +51,10 @@
       widget.contentWindow.demoView?.(view);
     }
     tabs.forEach(btn=>btn.onclick=()=>change(btn.dataset.view));
-    document.querySelectorAll('[data-jump]').forEach(btn=>btn.onclick=()=>{
+    document.querySelectorAll('.feature[data-jump]').forEach(card=>card.addEventListener('click',()=>{
       $('showcase').scrollIntoView();
-      change(btn.dataset.jump);
-    });
+      change(card.dataset.jump);
+    }));
     load();
   });
 })();

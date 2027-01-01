@@ -1,0 +1,36 @@
+# Mini Token Monitor
+
+> Mini Token Monitor is a free, open-source (MIT) cross-platform desktop app for tracking AI token usage, estimated costs, and remaining quotas. It supports 43 AI coding tools (including Claude Code, Codex, Cursor, OpenCode, Gemini CLI, and GitHub Copilot) and checks online quotas from 29 AI providers, with a 14-day local quota history and depletion forecasts. Available for macOS (Apple Silicon and Intel), Windows 10/11, and Linux x64.
+
+Mini Token Monitor 是一款免费开源（MIT）的跨平台桌面应用，用于实时追踪 43 款 AI 编程工具的 Token 用量与估算成本，并查询 29 家 AI 服务商的剩余额度，提供 14 天本机额度历史与耗尽预测，支持 macOS、Windows 和 Linux。
+
+## Key facts / 核心事实
+
+- Tools tracked (支持工具): 43 AI coding tools — Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI, Amp, Oh My Pi, Goose, MiniMax Code, Augment Code, Devin, and more.
+- Quota providers (额度提供商): 29 providers — automatic (Claude, Codex, Cursor, Copilot, Hermes, Muse, Antigravity, etc.) and credential-based (Gemini cookie, StepFun token, Vercel AI Gateway API key, OpenRouter, etc.).
+- Local quota history (本机额度历史): 14 days, sampled at most once per hour per account, stored only in the app's local userData directory and never uploaded by the app itself.
+- Model attribution (模型统计): model alias auto-merge across gateways and dated versions; new brand recognition (ERNIE, LongCat, StepFun, NVIDIA Nemotron, Devin, Thinking Machines); OpenCode subagent sessions grouped under parent sessions.
+- Platforms (支持平台): macOS Apple Silicon (arm64 DMG/ZIP, Developer ID signed & notarized by Apple), macOS Intel (x64 DMG/ZIP), Windows 10/11 (signed installer EXE and portable EXE), Linux x64 (AppImage).
+- Privacy (隐私): local log parsing uses the MIT-licensed tokscale engine; token logs and quota history stay on the device. Checking online quotas, syncing cloud-backed tools, or checking updates requires network requests to those providers. The website's live demo uses synthetic sample data only.
+- Interface languages (界面语言): English, Simplified Chinese, Traditional Chinese, Japanese, Korean.
+
+## Pages / 网站页面
+
+- [Official homepage (中文)](https://clawovo.github.io/mini-token-monitor/): Chinese homepage with interactive widget and dashboard demo, downloads, FAQ, and specs.
+- [Official homepage (English)](https://clawovo.github.io/mini-token-monitor/en/): English homepage with live interactive demo, downloads, FAQ, and key facts.
+- [Release blog (中文)](https://clawovo.github.io/mini-token-monitor/blog/) / [Release blog (EN)](https://clawovo.github.io/mini-token-monitor/en/blog/): Release articles and engineering notes.
+- [Changelog (中文)](https://clawovo.github.io/mini-token-monitor/changelog/) / [Changelog (EN)](https://clawovo.github.io/mini-token-monitor/en/changelog/): Per-version feature and fix summaries.
+
+## Documentation & source / 文档与源码
+
+- [GitHub repository](https://github.com/clawovo/mini-token-monitor): Source code, full supported-tool table, build instructions, and issues.
+- [README (中文)](https://github.com/clawovo/mini-token-monitor/blob/main/README.zh-CN.md) / [README (EN)](https://github.com/clawovo/mini-token-monitor/blob/main/README.md): Complete documentation.
+- [Releases](https://github.com/clawovo/mini-token-monitor/releases): Installers and release notes.
+
+## Direct downloads (v0.1.6)
+
+- [macOS Apple Silicon DMG](https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6-arm64.dmg)
+- [macOS Intel DMG](https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6-x64.dmg)
+- [Windows installer EXE](https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-Setup-0.1.6.exe)
+- [Windows portable EXE](https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6.exe)
+- [Linux AppImage](https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6.AppImage)
