@@ -7,6 +7,10 @@
 </div>
 
 <p align="center">
+    🌐 <strong>公式サイト（日英対応）:</strong> <a href="https://clawovo.github.io/mini-token-monitor/">https://clawovo.github.io/mini-token-monitor/</a>
+</p>
+
+<p align="center">
     <em>すべての AI コーディングツールのリアルタイム使用量と残りの制限を集約するミニ版。</em>
 </p>
 

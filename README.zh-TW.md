@@ -7,6 +7,10 @@
 </div>
 
 <p align="center">
+    🌐 <strong>官方網站（中英雙語）:</strong> <a href="https://clawovo.github.io/mini-token-monitor/">https://clawovo.github.io/mini-token-monitor/</a>
+</p>
+
+<p align="center">
     <em>聚合每個 AI 編程工具的即時用量與剩餘額度的精簡版本。</em>
 </p>
 

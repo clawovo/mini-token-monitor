@@ -7,6 +7,10 @@
 </div>
 
 <p align="center">
+    🌐 <strong>공식 웹사이트 (한·영):</strong> <a href="https://clawovo.github.io/mini-token-monitor/">https://clawovo.github.io/mini-token-monitor/</a>
+</p>
+
+<p align="center">
     <em>모든 AI 코딩 도구의 실시간 사용량과 남은 한도를 모아 보여주는 미니 버전.</em>
 </p>
 
