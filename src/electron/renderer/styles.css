@@ -5453,6 +5453,33 @@ html.is-windows .limit-live-badge {
 #vercelManualPanel {
   min-width: 0;
 }
+
+/* 14-day quota history note row */
+.limit-history-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.limit-history-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.limit-history-spark-holder {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent, currentColor);
+  opacity: 0.85;
+}
+.limit-history-spark { display: block; }
+.limit-history-eta {
+  font-size: 11px;
+  opacity: 0.8;
+  white-space: nowrap;
+}
 #claudeManualPanel > .accordion-animation-inner,
 #cursorManualPanel > .accordion-animation-inner,
 #opencodeManualPanel > .accordion-animation-inner,

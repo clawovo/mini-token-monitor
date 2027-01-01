@@ -89,6 +89,7 @@ const { deviceRecordFromAnchor } = require('../shared/anchorSeed');
 const { sendWhenRendererReady } = require('./deferredWindowSend');
 const { applyInitialLimitProviderSeed } = require('./initialLimitProviderSeed');
 const { createDeviceRuntime } = require('../shared/deviceRuntime');
+const limitsHistory = require('./limitsHistory');
 const { createDiagnosticJournal } = require('../shared/diagnosticJournal');
 const { createDiagnosticReportGenerator } = require('./diagnostics');
 const { createDiagnosticSnapshotBuilder, selectLocalDeviceRecord } = require('./diagnosticSnapshot');
@@ -774,7 +775,8 @@ function electronLimitsDeps() {
     onClaudeWebCookieRenewed: persistClaudeWebCookieRenewal,
     onAntigravityCredentialsRenewed: persistAntigravityCredentialsRenewal,
     onThirdPartyCredentialsRenewed: persistThirdPartyCredentialsRenewal,
-    onThirdPartyAccountKeyResolved: persistThirdPartyAccountKey
+    onThirdPartyAccountKeyResolved: persistThirdPartyAccountKey,
+    onLimitsSample: (summary) => limitsHistory.recordLimitsSample(summary, { userDataDir: app.getPath('userData') })
   };
 }
 
@@ -5489,6 +5491,7 @@ app.whenReady().then(() => {
   rateRefreshTimer = setInterval(() => { refreshExchangeRates(); }, 6 * 60 * 60 * 1000);
   setTimeout(() => { checkTokscaleNpm({ silent: true }); }, 2000);
   ipcMain.handle('settings:get', () => settingsForRenderer());
+  ipcMain.handle('limits:history', () => limitsHistory.readLimitsHistory(app.getPath('userData')));
 
   ipcMain.handle('subscriptions:save', async (_event, subscriptions) => {
     settings.subscriptions = subscriptionDisplay.normalizeSubscriptions(subscriptions || [], { currencyApi: { normalizeCurrency } });

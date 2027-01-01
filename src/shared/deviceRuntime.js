@@ -106,6 +106,13 @@ function createDeviceRuntime(options = {}, deps = {}) {
     onUpdate(summary) {
       if (!active) return;
       deviceState.updateLimits(summary, 'limits', { epoch });
+      // Local quota history sampling: one point per account per hour. A
+      // failure here must never take the limits update down with it.
+      try {
+        deps.limitsDeps?.onLimitsSample?.(summary);
+      } catch (error) {
+        try { options.onError?.(error, 'limits-history'); } catch (_) {}
+      }
     },
     onEvent(event) {
       if (!active) return;
