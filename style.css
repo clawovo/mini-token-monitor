@@ -143,3 +143,30 @@ article{overflow-wrap:anywhere}
  .changelog-item,.blog-item{padding:20px}
 }
 @media(max-width:359px){.brand{font-size:14px}.actions{gap:3px}}
+/* Platform shortcuts and release files */
+.platforms,.packages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.platforms{max-width:780px;margin:24px auto 14px;gap:9px}
+.platforms a,.package{border:1px solid var(--line-strong);background:var(--surface);border-radius:15px;box-shadow:var(--shadow-sm)}
+.platforms a{display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 4px;font-size:14px;font-weight:650}
+.platforms a:hover,.package a:hover{border-color:var(--accent-2);color:var(--accent-2)}
+.os{display:inline-block;width:1.3em;height:1.3em;mask:var(--logo) center/contain no-repeat;background:currentColor}
+.apple{--logo:url(demo/assets/icons/os-apple.svg)}
+.windows{--logo:url(demo/assets/icons/os-windows.svg)}
+.linux{--logo:url(demo/assets/icons/os-linux.svg)}
+.more{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;font-size:14px;color:var(--ink-2)}
+.more a:first-child,#downloads>div>a{color:var(--accent-2)}
+.packages{margin:30px auto 22px}
+.package{padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.package .os{font-size:25px}
+.package h3{font-size:20px;line-height:1.25}
+.package p{margin-bottom:10px;font-size:14px}
+.package a{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;font-size:14px;padding:10px 12px;border-radius:10px;border:1px solid var(--line-strong);font-weight:600}
+.package a:first-of-type{background:var(--ink);color:var(--bg)}
+.package a:hover{box-shadow:0 0 0 2px var(--accent-border)}
+.package span{font-size:12px;font-weight:400;white-space:nowrap}
+.checks{margin:12px auto;max-width:740px;font-size:14px}
+.checks p{text-align:left;margin-top:12px}
+.checks code{display:block;text-align:left}
+@media(max-width:980px){.packages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.platforms{grid-template-columns:repeat(2,minmax(0,1fr))}.platforms a{font-size:13px;gap:6px}}
+@media(max-width:570px){.packages{grid-template-columns:1fr}.package{padding:18px}.more{font-size:13px;gap:6px 12px}}

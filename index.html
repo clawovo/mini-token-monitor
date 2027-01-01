@@ -28,8 +28,13 @@
  <a class="badge" href="/mini-token-monitor/blog/v0.1.6-release/">v0.1.6　新增 14 天额度历史与耗尽预测 ›</a>
  <h1>菜单栏里的 AI 用量与剩余额度</h1>
  <p class="lead">查看 Claude Code、Codex、Cursor 等工具用了多少 Token、折合多少费用，以及下次额度重置前还能用多久。</p>
- <div class="ctas"><a class="primary" href="#downloads">↓　下载 macOS 版</a><a href="#showcase">在线体验</a><a href="https://github.com/clawovo/mini-token-monitor">GitHub ↗</a></div>
- <small>macOS · Apple Silicon　/　免费开源</small>
+ <div class="platforms">
+<a href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6-arm64.dmg" aria-label="下载 macOS Apple Silicon · arm64 DMG"><i class="os apple" aria-hidden="true"></i>Mac · Apple Silicon ↓</a>
+<a href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6-x64.dmg" aria-label="下载 macOS Intel · x64 DMG"><i class="os apple" aria-hidden="true"></i>Mac · Intel ↓</a>
+<a href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-Setup-0.1.6.exe" aria-label="下载 Windows 10 / 11 · x64 安装版 EXE"><i class="os windows" aria-hidden="true"></i>Windows ↓</a>
+<a href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6.AppImage" aria-label="下载 Linux x64 AppImage"><i class="os linux" aria-hidden="true"></i>Linux ↓</a>
+</div>
+<div class="more"><a href="#downloads">全部格式与校验值</a><a href="#showcase">在线体验</a><a href="https://github.com/clawovo/mini-token-monitor">GitHub ↗</a></div>
  <div id="showcase">
    <div class="modes"><div><button data-view="home" aria-pressed="true">主页</button><button data-view="tool" aria-pressed="false">工具</button><button data-view="model" aria-pressed="false">模型</button><button data-view="limits" aria-pressed="false">额度</button><button data-view="project" aria-pressed="false">项目</button><button data-view="session" aria-pressed="false">会话</button><button data-view="trends" aria-pressed="false">趋势</button><button data-view="share" aria-pressed="false">分享</button><button data-view="settings" aria-pressed="false">外观</button></div><button id="reset">↺ 重置</button></div>
    <div class="stage">
@@ -44,12 +49,36 @@
 <section id="features" class="section"><div class="container"><h2>从总用量查到每一次会话</h2><div class="grid"><button class="feature" data-jump="tool"><strong>哪款工具用得最多？ ↗</strong><span>对比 Claude Code、Codex 和 Cursor 的用量，展开单行查看输入、输出和缓存命中。</span></button><button class="feature" data-jump="model"><strong>同一模型，合并查看 ↗</strong><span>合并带渠道前缀或日期的模型别名，保留原始费用记录。</span></button><button class="feature" data-jump="limits"><strong>额度还能用多久？ ↗</strong><span>查看各账号的剩余额度和重置时间。样本足够时，小窗会估算耗尽时间。</span></button><button class="feature" data-jump="project"><strong>按项目看成本 ↗</strong><span>将同一目录下不同工具的用量汇总到一起，比较各项目的估算费用。</span></button><button class="feature" data-jump="session"><strong>追到单次会话 ↗</strong><span>从会话标题、使用时间和模型定位一次任务。OpenCode 子任务跟随父会话显示。</span></button><button class="feature" data-jump="share"><strong>分享用量快照 ↗</strong><span>选择横版、方形或竖版，切换深浅配色，在桌面端导出分享卡片。</span></button></div></div></section>
 <section id="downloads" class="section"><div class="container"><img src="/mini-token-monitor/img/mark.png" alt="" width="76" height="76">
 <h2>下载 Mini Token Monitor</h2>
-<p>v0.1.6 · macOS · Apple Silicon (arm64)</p>
-<div class="ctas"><a class="primary" href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6-arm64.dmg">下载 DMG</a><a href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6-arm64.zip">下载 ZIP</a><a href="https://github.com/clawovo/mini-token-monitor/releases/tag/v0.1.6">GitHub Releases ↗</a></div>
-<p class="note">此版本未经 Apple 公证。安装前请核对 DMG 校验值。</p>
-<code>SHA-256　c790a8d732d43870b0dba25b812f1f7116ae8a67849a0fd64e0bfd7519354166</code></div></section>
+<p>v0.1.6 · 免费开源，选择适合你设备的版本</p>
+<div class="packages">
+<article class="package"><i class="os apple" aria-hidden="true"></i><h3>macOS</h3><p>Apple Silicon · arm64</p>
+<a href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6-arm64.dmg" aria-label="下载 macOS Apple Silicon · arm64 DMG">↓ DMG<span>136.9 MB</span></a>
+<a href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6-arm64.zip" aria-label="下载 macOS Apple Silicon · arm64 ZIP">↓ ZIP<span>134.9 MB</span></a>
+</article>
+<article class="package"><i class="os apple" aria-hidden="true"></i><h3>macOS</h3><p>Intel · x64</p>
+<a href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6-x64.dmg" aria-label="下载 macOS Intel · x64 DMG">↓ DMG<span>139.6 MB</span></a>
+<a href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6-x64.zip" aria-label="下载 macOS Intel · x64 ZIP">↓ ZIP<span>137.7 MB</span></a>
+</article>
+<article class="package"><i class="os windows" aria-hidden="true"></i><h3>Windows</h3><p>10 / 11 · x64</p>
+<a href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-Setup-0.1.6.exe" aria-label="下载 Windows 10 / 11 · x64 安装版 EXE">↓ 安装版 EXE<span>111.5 MB</span></a>
+<a href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6.exe" aria-label="下载 Windows 10 / 11 · x64 便携版 EXE">↓ 便携版 EXE<span>111.2 MB</span></a>
+</article>
+<article class="package"><i class="os linux" aria-hidden="true"></i><h3>Linux</h3><p>x64</p>
+<a href="https://github.com/clawovo/mini-token-monitor/releases/download/v0.1.6/Mini-Token-Monitor-0.1.6.AppImage" aria-label="下载 Linux x64 AppImage">↓ AppImage<span>155.2 MB</span></a>
+</article>
+</div>
+<a href="https://github.com/clawovo/mini-token-monitor/releases/tag/v0.1.6">GitHub Releases ↗</a>
+<details class="checks"><summary>查看文件校验值 (SHA-256)</summary>
+<p>Mini-Token-Monitor-0.1.6-arm64.dmg</p><code>d5268a225b435fd5330ecfd9767a7bde968a0e3b9bb09090df5c3aac706f31ab</code>
+<p>Mini-Token-Monitor-0.1.6-arm64.zip</p><code>c2ec4877c88df094fd5034a8822b0dadb880ea295c075626303ab1203e42aa4d</code>
+<p>Mini-Token-Monitor-0.1.6-x64.dmg</p><code>2af594944a58507a83ef505d89efe394dbb6427966e3ae739e3ee824643e49f2</code>
+<p>Mini-Token-Monitor-0.1.6-x64.zip</p><code>b5fb40c1992dc2ff1c30509f3b4638875816a9f2dc7627373db5759eaa9a180b</code>
+<p>Mini-Token-Monitor-Setup-0.1.6.exe</p><code>bc734e702ba5ab54280abfb27de891a96815ad134634426a8f216500c0dc7b30</code>
+<p>Mini-Token-Monitor-0.1.6.exe</p><code>0d00db7b61967607e02fa8d1c1eb85c25f0fe7f64468203f752048ee5380b5d3</code>
+<p>Mini-Token-Monitor-0.1.6.AppImage</p><code>f4cc442f2ddad05534580b500d7511c73fb93602a35340c330dff7ba5980f561</code>
+</details></div></section>
 <section class="section container" id="quickstart"><h2>快速上手</h2>
-<ol><li>打开 DMG，将应用拖入「应用程序」，启动后点击菜单栏的 M。</li><li>在设置中勾选你使用的工具，等待本地日志扫描完成。</li><li>需要查看剩余额度时，在额度设置中按服务商指引连接账号。</li></ol></section>
-<section class="section container" id="faq"><h2>常见问题</h2><details><summary>网页会读取我的使用记录吗？</summary><p>不会。这里运行的是桌面端界面，使用虚构数据。刷新或重置会清除本次演示的设置。</p></details><details><summary>桌面端需要联网吗？</summary><p>本地日志统计和额度历史保存在电脑上。查询在线额度、同步部分工具数据和检查更新时需要联网。</p></details><details><summary>费用是实际账单吗？</summary><p>费用按模型用量和价格估算，可能与订阅价或渠道折扣不同。实际扣费以服务商账单为准。</p></details><details><summary>支持哪些 Mac？</summary><p>v0.1.6 提供 Apple 芯片 Mac 的 arm64 安装包。此版本未经 Apple 公证，请核对下载来源和校验值。</p></details></section>
+<ol><li>macOS：将应用拖入「应用程序」。Windows：运行安装版或直接打开便携版。Linux：给 AppImage 添加执行权限后运行。</li><li>在设置中勾选你使用的工具，等待本地日志扫描完成。</li><li>需要查看剩余额度时，在额度设置中按服务商指引连接账号。</li></ol></section>
+<section class="section container" id="faq"><h2>常见问题</h2><details><summary>网页会读取我的使用记录吗？</summary><p>不会。这里运行的是桌面端界面，使用虚构数据。刷新或重置会清除本次演示的设置。</p></details><details><summary>桌面端需要联网吗？</summary><p>本地日志统计和额度历史保存在电脑上。查询在线额度、同步部分工具数据和检查更新时需要联网。</p></details><details><summary>费用是实际账单吗？</summary><p>费用按模型用量和价格估算，可能与订阅价或渠道折扣不同。实际扣费以服务商账单为准。</p></details><details><summary>如何选择 Mac 版本？</summary><p>在苹果菜单中打开「关于本机」。芯片为 Apple M 系列时选择 Apple Silicon，处理器为 Intel 时选择 Intel。</p></details></section>
 </main><footer><div class="container"><a href="/mini-token-monitor/">Mini Token Monitor</a><a href="/mini-token-monitor/blog/">发布博客</a><a href="/mini-token-monitor/changelog/">更新日志</a><a href="https://github.com/clawovo/mini-token-monitor">GitHub ↗</a><a href="https://github.com/clawovo/mini-token-monitor/blob/main/LICENSE">MIT</a></div></footer>
 </body></html>
