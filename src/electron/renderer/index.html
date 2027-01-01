@@ -1563,7 +1563,7 @@
       </section>
 
       <section class="total-panel">
-        <div class="label-row"><span>TOTAL TOKENS</span></div>
+        <div class="label-row"><span>TOTAL TOKENS</span><button id="shareButton" class="share-trigger" type="button" title="Share card" aria-label="Share card" data-i18n-title="share.button" data-i18n-aria-label="share.button"><svg class="share-trigger-icon" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v7" /><path d="M5.4 4.6 8 2l2.6 2.6" /><path d="M3 9v3.2c0 .9.7 1.6 1.6 1.6h6.8c.9 0 1.6-.7 1.6-1.6V9" /></svg></button></div>
         <div class="total-number-row"><div id="totalTokens" class="total-number">0</div><div id="totalTokensCompact" class="total-compact hidden" aria-hidden="true"></div></div>
         <div id="cost" class="cost">$0.00</div>
       </section>
@@ -1626,6 +1626,38 @@
           <button id="appUpdatePopoverRelease" type="button" class="inline-link" data-i18n="settings.appUpdate.viewFullRelease">View full release</button>
         </div>
       </div>
+      <div id="shareOverlay" class="share-overlay" aria-hidden="true" inert>
+        <div id="shareSheet" class="share-sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+          <header class="share-sheet-head">
+            <div class="share-sheet-titles">
+              <strong id="shareTitle" class="share-sheet-title">Share card</strong>
+              <span id="shareSubtitle" class="share-sheet-subtitle"></span>
+            </div>
+            <button id="shareClose" class="icon-button share-close" type="button" aria-label="Close">×</button>
+          </header>
+          <div class="share-preview">
+            <canvas id="sharePreview" width="1200" height="630" role="img" aria-label="Share card preview" data-i18n-aria-label="share.previewLabel"></canvas>
+          </div>
+          <div class="share-option-row">
+            <span id="shareFormatLabel" class="share-option-label"></span>
+            <div id="shareFormatSeg" class="share-seg" role="group"></div>
+          </div>
+          <div class="share-option-row">
+            <span id="shareThemeLabel" class="share-option-label"></span>
+            <div id="shareThemeSeg" class="share-seg" role="group"></div>
+          </div>
+          <div class="share-actions">
+            <button id="shareCopyImage" class="share-action" type="button"></button>
+            <button id="shareSaveImage" class="share-action" type="button"></button>
+          </div>
+          <button id="shareShareX" class="share-primary" type="button"></button>
+          <div class="share-foot">
+            <button id="shareCopyCaption" class="inline-link share-link" type="button"></button>
+            <button id="shareReveal" class="inline-link share-link hidden" type="button"></button>
+            <span id="shareStatus" class="share-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
     </main>
     <button id="floatingBubbleTab" class="floating-bubble-tab" type="button" title="Show Mini Token Monitor" aria-label="Show Mini Token Monitor" data-i18n-title="floatingBubble.expand" data-i18n-aria-label="floatingBubble.expand">
       <span id="floatingBubbleContent" aria-hidden="true">M</span>
@@ -1686,6 +1718,9 @@
     <script src="glassRendering.js"></script>
     <script src="trayComposer.js"></script>
     <script src="diagnosticsPanel.js"></script>
+    <script src="shareSummary.js"></script>
+    <script src="shareCard.js"></script>
+    <script src="shareStudio.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

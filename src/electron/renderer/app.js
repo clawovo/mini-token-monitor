@@ -144,6 +144,23 @@ const TRAY_ICON_PROVIDERS = [
     && providers.findIndex((entry) => entry.id === provider.id) === index
   ));
 const DEFAULT_LIMIT_PROVIDER_ORDER = LIMIT_PROVIDERS.map((provider) => provider.id).join(',');
+// The share card's model wall: recognizable vendor families first. The card
+// renders what fits and appends "+ more", so this list can be longer than a
+// card row without touching the layout; order is the priority order.
+const SHARE_MODEL_SPOTLIGHT = [
+  { id: 'claude', name: 'Claude', iconId: 'claude' },
+  { id: 'codex', name: 'GPT', iconId: 'codex' },
+  { id: 'gemini', name: 'Gemini', iconId: 'gemini' },
+  { id: 'deepseek', name: 'DeepSeek', iconId: 'deepseek' },
+  { id: 'kimi', name: 'Kimi', iconId: 'kimi' },
+  { id: 'qwen', name: 'Qwen', iconId: 'qwen' },
+  { id: 'zai', name: 'GLM', iconId: 'zai' },
+  { id: 'minimax', name: 'MiniMax', iconId: 'minimax' },
+  { id: 'grok', name: 'Grok', iconId: 'grok' },
+  { id: 'doubao', name: 'Doubao', iconId: 'doubao' },
+  { id: 'meta', name: 'Llama', iconId: 'meta' },
+  { id: 'mistral', name: 'Mistral', iconId: 'mistral' }
+];
 const limitProviderOrderApi = window.TokenMonitorLimitProviderOrder;
 const limitProviderPresentationApi = window.TokenMonitorLimitProviderPresentation;
 const limitResetMotionApi = window.TokenMonitorLimitResetMotion;
@@ -361,6 +378,7 @@ Object.assign(els, {
 });
 Object.assign(els, {
   appTitleMark: document.querySelector('.app-title-mark'),
+  shareButton: document.getElementById('shareButton'),
   viewBackRow: document.getElementById('viewBackRow'),
   backHomeButton: document.getElementById('backHomeButton'),
   settingsBackButton: document.getElementById('settingsBackButton'),
@@ -13231,6 +13249,8 @@ window.tokenMonitor.onStatsPush?.((payload) => {
       void warmFixedPeriodHistory({ renderOnComplete: false });
     }
     maybeUpdateBarsIcon();
+    // A live tick while the share sheet is open must not leave a stale card.
+    shareStudio?.refreshIfOpen?.();
   }
   restartTimer();
 });
@@ -13690,21 +13710,21 @@ function drawCustomTrayProviderBadge(ctx, x, y, size, color) {
   ctx.strokeStyle = color;
   ctx.stroke();
 
-  // Custom tray images remain macOS template images. Cut the sigma out of the
+  // Custom tray images remain macOS template images. Cut the brand M out of the
   // badge alpha so the mark survives the menu-bar tint as negative space.
-  const left = badgeX + badgeSize * 0.29;
-  const right = badgeX + badgeSize * 0.72;
-  const top = badgeY + badgeSize * 0.27;
-  const middle = badgeY + badgeSize * 0.5;
-  const bottom = badgeY + badgeSize * 0.73;
+  const left = badgeX + badgeSize * 0.27;
+  const right = badgeX + badgeSize * 0.73;
+  const top = badgeY + badgeSize * 0.28;
+  const valley = badgeY + badgeSize * 0.6;
+  const bottom = badgeY + badgeSize * 0.72;
   ctx.globalCompositeOperation = 'destination-out';
   ctx.beginPath();
-  ctx.moveTo(right, top);
+  ctx.moveTo(left, bottom);
   ctx.lineTo(left, top);
-  ctx.lineTo(badgeX + badgeSize * 0.56, middle);
-  ctx.lineTo(left, bottom);
+  ctx.lineTo(badgeX + badgeSize * 0.5, valley);
+  ctx.lineTo(right, top);
   ctx.lineTo(right, bottom);
-  ctx.lineWidth = Math.max(1, badgeSize * 0.13);
+  ctx.lineWidth = Math.max(1, badgeSize * 0.115);
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.strokeStyle = '#000000';
@@ -14381,19 +14401,19 @@ function providerImageToPngDataUrl(img, size, showBadge = false, options = {}) {
   ctx.strokeStyle = '#ffffff';
   ctx.stroke();
 
-  // Draw the project's sigma mark as geometry so it remains crisp without a font dependency.
-  const left = x + badgeSize * 0.29;
-  const right = x + badgeSize * 0.72;
-  const top = y + badgeSize * 0.27;
-  const middle = y + badgeSize * 0.5;
-  const bottom = y + badgeSize * 0.73;
+  // Draw the brand M as geometry so it stays crisp without a font dependency.
+  const left = x + badgeSize * 0.27;
+  const right = x + badgeSize * 0.73;
+  const top = y + badgeSize * 0.28;
+  const valley = y + badgeSize * 0.6;
+  const bottom = y + badgeSize * 0.72;
   ctx.beginPath();
-  ctx.moveTo(right, top);
+  ctx.moveTo(left, bottom);
   ctx.lineTo(left, top);
-  ctx.lineTo(x + badgeSize * 0.56, middle);
-  ctx.lineTo(left, bottom);
+  ctx.lineTo(x + badgeSize * 0.5, valley);
+  ctx.lineTo(right, top);
   ctx.lineTo(right, bottom);
-  ctx.lineWidth = Math.max(2, badgeSize * 0.13);
+  ctx.lineWidth = Math.max(2, badgeSize * 0.115);
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.strokeStyle = '#ffffff';
@@ -18356,6 +18376,101 @@ function initSettingsAnimationWrappers() {
     el.classList.add('accordion-animated-container');
   });
 }
+
+function sharePeriodLabel(period) {
+  const key = {
+    today: 'share.period.today',
+    month: 'share.period.month',
+    allTime: 'share.period.allTime',
+    week: 'periodRange.week',
+    last7: 'periodRange.last7',
+    last30: 'periodRange.last30'
+  }[period];
+  return key ? t(key) : fixedPeriodRangesApi.displayLabel(period);
+}
+
+function shareDateLabel() {
+  try {
+    return new Intl.DateTimeFormat(currentLocale(), {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    }).format(new Date());
+  } catch (_) {
+    return fixedPeriodRangesApi.localDayKey(new Date());
+  }
+}
+
+// A share card leaves the device, so it must not carry per-account identity.
+// Home rows are titled by account (and can include a masked-but-still-personal
+// email or a custom label); collapse them back to the provider name and keep
+// only the most constrained row per provider.
+function shareLimitRows() {
+  const labels = new Map(LIMIT_PROVIDERS.map((provider) => [provider.id, provider.label]));
+  const seen = new Set();
+  const rows = [];
+  for (const row of homeLimitRows()) {
+    const id = String(row.providerId || '').trim().toLowerCase();
+    if (id && seen.has(id)) continue;
+    if (id) seen.add(id);
+    rows.push({ ...row, name: labels.get(id) || row.name });
+  }
+  return rows;
+}
+
+// Everything the card needs, read from the surface the user is looking at.
+// Derived periods already wrote their snapshot into state.stats.periods, so the
+// share sheet follows the period tabs without a second history fetch.
+function buildShareCardData() {
+  const period = state.stats?.periods?.[state.period] || { totalTokens: 0, costUsd: 0 };
+  const today = state.stats?.periods?.today;
+  let daily = state.stats?.historyPreview?.daily || [];
+  if (Array.isArray(daily) && daily.length && typeof homeOverviewApi?.patchDailyToday === 'function') {
+    daily = homeOverviewApi.patchDailyToday(
+      daily,
+      fixedPeriodRangesApi.localDayKey(new Date()),
+      Number(today?.totalTokens || 0),
+      Number(today?.costUsd || 0)
+    );
+  }
+  const summary = window.TokenMonitorShareSummary?.buildShareSummary({
+    periodKey: state.period,
+    periodLabel: sharePeriodLabel(state.period),
+    dateLabel: shareDateLabel(),
+    totalTokens: period.totalTokens,
+    costUsd: period.costUsd,
+    toolRows: state.stats ? homeToolSourceRows(period) : [],
+    modelRows: state.stats ? modelRowsForPeriod(period, 'tokens') : [],
+    limitRows: state.stats ? shareLimitRows() : [],
+    daily,
+    allTimeTokens: state.stats?.periods?.allTime?.totalTokens,
+    toolCount: Object.keys(period.clients || {}).length,
+    showLimitUsed: state.settings?.showLimitUsed === true
+  });
+  return {
+    summary,
+    accent: resolvedThemeColor('accent'),
+    preferredMode: themePresetsApi.isLightHex(resolvedThemeColor('bg')) ? 'light' : 'dark',
+    icons: trayProviderImages,
+    modelPills: SHARE_MODEL_SPOTLIGHT,
+    counts: { tools: KNOWN_CLIENTS.length, providers: LIMIT_PROVIDERS.length }
+  };
+}
+
+const shareStudio = window.TokenMonitorShareStudio?.createShareStudio({
+  api: window.tokenMonitor,
+  translate: t,
+  getCardData: buildShareCardData,
+  formatTokens: (value) => formatCompact(value),
+  formatCost,
+  formatPercent,
+  formatCredits: (amount, currency) => (
+    window.TokenMonitorLimitBalanceDisplay?.formatMoney(amount, currency) || String(amount ?? '')
+  ),
+  appName: 'Mini Token Monitor',
+  repo: TOKEN_MONITOR_REPOSITORY_URL.replace(/^https?:\/\//, '')
+});
+els.shareButton?.addEventListener('click', () => shareStudio?.open());
 
 initSettingsAnimationWrappers();
 setupSettingsSections();

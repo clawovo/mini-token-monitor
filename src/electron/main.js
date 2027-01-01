@@ -4946,6 +4946,10 @@ function isAllowedExternalUrl(value) {
   if (parsed.hostname === 'github.com' && parsed.pathname.startsWith('/junhoyeo/tokscale')) return true;
   if (parsed.hostname === 'www.npmjs.com' && parsed.pathname.startsWith('/package/@tokscale/')) return true;
   if (parsed.hostname === 'github.com' && parsed.pathname.startsWith('/clawovo/mini-token-monitor')) return true;
+  // The share sheet opens X's post composer. Scoped to the two intent paths so
+  // a crafted URL cannot turn this allowlist entry into a generic X redirect.
+  if ((parsed.hostname === 'x.com' || parsed.hostname === 'twitter.com')
+    && (parsed.pathname === '/intent/post' || parsed.pathname === '/intent/tweet')) return true;
   if (parsed.hostname === 'codex-resets.com' && (parsed.pathname === '' || parsed.pathname === '/')) return true;
   if (parsed.hostname === 'claude.ai' && parsed.pathname.startsWith('/settings')) return true;
   if ((parsed.hostname === 'cursor.com' || parsed.hostname === 'www.cursor.com') && parsed.pathname.startsWith('/settings')) return true;
@@ -4973,6 +4977,33 @@ function isAllowedExternalUrl(value) {
   if (parsed.hostname === 'modelstudio.console.alibabacloud.com' && parsed.pathname.startsWith('/ap-southeast-1')) return true;
   if (STATUS_PAGE_HOSTS.has(parsed.hostname) && (parsed.pathname === '' || parsed.pathname === '/')) return true;
   return false;
+}
+
+// Share cards are rasterized in the renderer, so main only ever accepts an
+// inline PNG and never a path. The size cap bounds what a compromised renderer
+// can push through IPC, and the base64 guard rejects a URL smuggled into the
+// prefix before nativeImage sees it.
+const SHARE_IMAGE_PREFIX = 'data:image/png;base64,';
+const SHARE_IMAGE_MAX_BYTES = 24 * 1024 * 1024;
+
+function shareImageFromDataUrl(dataUrl) {
+  const value = String(dataUrl || '');
+  if (!value.startsWith(SHARE_IMAGE_PREFIX)) return null;
+  const encoded = value.slice(SHARE_IMAGE_PREFIX.length);
+  if (!encoded || encoded.length > SHARE_IMAGE_MAX_BYTES) return null;
+  if (!/^[A-Za-z0-9+/=\s]+$/.test(encoded)) return null;
+  let image;
+  try { image = nativeImage.createFromDataURL(value); } catch (_) { return null; }
+  return image && !image.isEmpty() ? image : null;
+}
+
+function shareImageFileName(value) {
+  const stem = String(value || '')
+    .replace(/\.png$/i, '')
+    .replace(/[^a-zA-Z0-9._-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
+  return `${stem || 'mini-token-monitor-share'}.png`;
 }
 
 function revealWindow(target = mainWindow, options = {}) {
@@ -5996,6 +6027,39 @@ app.whenReady().then(() => {
   ipcMain.handle('usage:repairClientSyncLock', (_event, clientId) => clientSourceIpcHandlers.repairClientSyncLock(clientId));
   ipcMain.handle('clipboard:write', (_event, text) => {
     clipboard.writeText(String(text || ''));
+    return true;
+  });
+  ipcMain.handle('share:copyImage', (_event, dataUrl) => {
+    const image = shareImageFromDataUrl(dataUrl);
+    if (!image) return { ok: false, error: 'invalid-image' };
+    clipboard.writeImage(image);
+    const size = image.getSize();
+    return { ok: true, width: size.width, height: size.height };
+  });
+  ipcMain.handle('share:saveImage', async (event, payload = {}) => {
+    const image = shareImageFromDataUrl(payload?.dataUrl);
+    if (!image) return { ok: false, error: 'invalid-image' };
+    const owner = BrowserWindow.fromWebContents(event.sender);
+    let pictures;
+    try { pictures = app.getPath('pictures'); } catch (_) { pictures = app.getPath('home'); }
+    const result = await dialog.showSaveDialog(owner && !owner.isDestroyed() ? owner : mainWindow, {
+      title: 'Save share card',
+      defaultPath: path.join(pictures, shareImageFileName(payload?.fileName)),
+      filters: [{ name: 'PNG image', extensions: ['png'] }]
+    });
+    if (result.canceled || !result.filePath) return { ok: false, canceled: true };
+    const target = /\.png$/i.test(result.filePath) ? result.filePath : `${result.filePath}.png`;
+    try {
+      await fs.promises.writeFile(target, image.toPNG());
+    } catch (error) {
+      return { ok: false, error: error.message };
+    }
+    return { ok: true, path: target, name: path.basename(target) };
+  });
+  ipcMain.handle('share:reveal', (_event, filePath) => {
+    const value = String(filePath || '');
+    if (!value || value.length > 4096) return false;
+    shell.showItemInFolder(value);
     return true;
   });
   ipcMain.handle('app:openExternal', (_event, url) => {

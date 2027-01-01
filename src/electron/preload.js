@@ -70,6 +70,13 @@ contextBridge.exposeInMainWorld('tokenMonitor', {
   getAppInfo: () => ipcRenderer.invoke('app:getInfo'),
   generateDiagnosticReport: () => ipcRenderer.invoke('diagnostics:generate'),
   copyText: (text) => ipcRenderer.invoke('clipboard:write', text),
+  // Social share cards: the renderer rasterizes the PNG, main owns the
+  // clipboard and the save dialog.
+  share: {
+    copyImage: (dataUrl) => ipcRenderer.invoke('share:copyImage', dataUrl),
+    saveImage: (payload) => ipcRenderer.invoke('share:saveImage', payload),
+    reveal: (filePath) => ipcRenderer.invoke('share:reveal', filePath)
+  },
   clientSources: (clientId) => ipcRenderer.invoke('usage:clientSources', clientId),
   pickCustomScanPath: (clientId) => ipcRenderer.invoke('usage:pickCustomScanPath', clientId),
   revealClientSource: (clientId) => ipcRenderer.invoke('usage:revealClientSource', clientId),

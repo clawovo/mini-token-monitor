@@ -125,6 +125,7 @@ Most usage monitors are useful only on the machine they run on. Mini Token Monit
 - **Appearance controls** — interface theme (Obsidian / Porcelain, following the system by default), per-tool vendor colours, glass opacity, blur, transparent window mode, and custom fonts
 - **Customizable tool list** — hide, pin, and reorder tools in the main dashboard without changing what gets tracked
 - **Discord Rich Presence** — broadcast today's tokens, cost, and top client (opt-in)
+- **Share cards** — turn the period on screen into a social image (16:9 post, 1:1 square, 9:16 story) in a dark or light style; copy the image, save a PNG, or copy the caption and open X
 
 ## Installation
 
