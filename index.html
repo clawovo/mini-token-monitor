@@ -9,8 +9,8 @@
 <link rel="alternate" hreflang="zh-CN" href="https://clawovo.github.io/mini-token-monitor/">
 <link rel="alternate" hreflang="en" href="https://clawovo.github.io/mini-token-monitor/en/">
 <link rel="icon" href="/mini-token-monitor/favicon.svg">
-<link rel="stylesheet" href="/mini-token-monitor/style.css">
-<script src="/mini-token-monitor/theme.js"></script>
+<link rel="stylesheet" href="/mini-token-monitor/site.css">
+<script src="/mini-token-monitor/site.js"></script>
 </head>
 <body>
 <header class="top"><div class="container bar">
@@ -38,8 +38,8 @@
  <div id="showcase">
    <div class="modes"><div><button data-view="home" aria-pressed="true">主页</button><button data-view="tool" aria-pressed="false">工具</button><button data-view="model" aria-pressed="false">模型</button><button data-view="limits" aria-pressed="false">额度</button><button data-view="project" aria-pressed="false">项目</button><button data-view="session" aria-pressed="false">会话</button><button data-view="trends" aria-pressed="false">趋势</button><button data-view="share" aria-pressed="false">分享</button><button data-view="settings" aria-pressed="false">外观</button></div><button id="reset">↺ 重置</button></div>
    <div class="stage">
-    <div class="board"><iframe title="用量仪表盘" data-page="dashboard"></iframe></div>
-    <div class="widget"><iframe title="菜单栏小窗" data-page="index"></iframe></div>
+    <div class="board"><iframe title="用量仪表盘" src="/mini-token-monitor/demo/src/electron/renderer/dashboard.html?lang=zh&theme=light"></iframe></div>
+    <div class="widget"><iframe title="菜单栏小窗" src="/mini-token-monitor/demo/src/electron/renderer/index.html?lang=zh&theme=light"></iframe></div>
    </div>
    <p class="hint">真实桌面端界面，使用示例数据。点击小窗的 DAY / MONTH / TOTAL 切换统计周期，点击仪表盘的「趋势」探索图表。</p>
  </div>
